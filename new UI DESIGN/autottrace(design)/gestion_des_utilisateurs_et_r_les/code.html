@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>User Management | Chef Commercial Hub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary": "#515f74",
+                    "primary-fixed-dim": "#bec6e0",
+                    "surface-tint": "#565e74",
+                    "on-secondary-container": "#57657b",
+                    "tertiary-fixed-dim": "#4edea3",
+                    "surface-container-high": "#eae7e9",
+                    "tertiary-container": "#002113",
+                    "on-primary-fixed": "#131b2e",
+                    "primary-container": "#131b2e",
+                    "tertiary": "#000000",
+                    "tertiary-fixed": "#6ffbbe",
+                    "error": "#ba1a1a",
+                    "surface-dim": "#dcd9db",
+                    "surface-container": "#f0edef",
+                    "on-error": "#ffffff",
+                    "surface-bright": "#fcf8fa",
+                    "on-tertiary-fixed": "#002113",
+                    "primary": "#000000",
+                    "on-surface": "#1b1b1d",
+                    "on-tertiary-fixed-variant": "#005236",
+                    "on-secondary-fixed": "#0d1c2f",
+                    "on-secondary": "#ffffff",
+                    "outline-variant": "#c6c6cd",
+                    "on-tertiary-container": "#009668",
+                    "background": "#fcf8fa",
+                    "outline": "#76777d",
+                    "primary-fixed": "#dae2fd",
+                    "inverse-primary": "#bec6e0",
+                    "on-primary-container": "#7c839b",
+                    "on-surface-variant": "#45464d",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed-variant": "#3a485c",
+                    "secondary-fixed": "#d5e3fd",
+                    "on-error-container": "#93000a",
+                    "surface-variant": "#e4e2e4",
+                    "surface": "#fcf8fa",
+                    "secondary-fixed-dim": "#b9c7e0",
+                    "surface-container-low": "#f6f3f5",
+                    "inverse-surface": "#303032",
+                    "error-container": "#ffdad6",
+                    "surface-container-highest": "#e4e2e4",
+                    "inverse-on-surface": "#f3f0f2",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "secondary-container": "#d5e3fd",
+                    "on-background": "#1b1b1d"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "md": "16px",
+                    "base": "4px",
+                    "sm": "8px",
+                    "xl": "32px",
+                    "xs": "4px",
+                    "container-max": "1440px",
+                    "gutter": "16px",
+                    "lg": "24px"
+            },
+            "fontFamily": {
+                    "label-md": ["Inter"],
+                    "data-mono": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "headline-sm": ["Inter"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "data-mono": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                    "display-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; background-color: #F8FAFC; }
+        .table-row-hover:hover { background-color: #F1F5F9; }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-surface dark:bg-surface-container-high border-b border-outline-variant dark:border-outline">
+<div class="flex justify-between items-center px-lg py-sm w-full max-w-container-max mx-auto h-16">
+<div class="flex items-center gap-xl">
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-on-primary-fixed">Chef Commercial Hub</span>
+<div class="hidden md:flex items-center gap-md">
+<a class="text-on-surface-variant dark:text-on-secondary-container font-body-md text-body-md hover:bg-surface-container-high dark:hover:bg-on-secondary-fixed-variant transition-colors cursor-pointer px-sm py-1">Dashboard</a>
+<a class="text-on-surface-variant dark:text-on-secondary-container font-body-md text-body-md hover:bg-surface-container-high dark:hover:bg-on-secondary-fixed-variant transition-colors cursor-pointer px-sm py-1">Stock</a>
+<a class="text-on-surface-variant dark:text-on-secondary-container font-body-md text-body-md hover:bg-surface-container-high dark:hover:bg-on-secondary-fixed-variant transition-colors cursor-pointer px-sm py-1">History</a>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant rounded-lg text-body-md focus:ring-1 focus:ring-primary focus:outline-none w-64" placeholder="Search resources..." type="text"/>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant cursor-pointer active:opacity-80 p-2 rounded-full hover:bg-surface-variant">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant cursor-pointer active:opacity-80 p-2 rounded-full hover:bg-surface-variant">settings</button>
+<div class="w-8 h-8 rounded-full bg-primary overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional studio portrait of a corporate administrator in a modern office. The lighting is crisp and high-key, emphasizing efficiency and professionalism. The background is a blurred high-end workspace with neutral tones and clean architectural lines." src="https://lh3.googleusercontent.com/aida-public/AB6AXuArlLouHo9bSYKqxUqwhTiYyGZwYnxmSzQjEHyXS6HpEPm6xby-qaiuGkvp7LxdHg3UI8J7v7h-B8wTpBYfmyjrMQ-qyRYnwKuGIEkhggdcWSt2KTTViSAgan2I9msNg0T9p6rQ0vLaKZzHqEDpBNyQ9B-3T9SjWsAlMrvdPAuxll5KyF8_lJVGRIxV07aFdFqzEBqSamNCGC7ZIj_wcLYjNZ3h0jNDX5EeWvnmKbe-O0geox97NcAVzX5ToFKijswdnI4wgykp1osF"/>
+</div>
+</div>
+</div>
+</nav>
+<!-- SideNavBar -->
+<aside class="fixed left-0 h-full w-[240px] bg-surface-container-low dark:bg-primary-container border-r border-outline-variant dark:border-outline pt-20 hidden md:flex flex-col">
+<div class="px-md mb-lg">
+<div class="flex items-center gap-sm mb-base">
+<div class="w-10 h-10 bg-primary flex items-center justify-center rounded">
+<span class="material-symbols-outlined text-on-primary">stress_management</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm font-black text-primary dark:text-on-primary-fixed">Fleet Manager</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Enterprise Logistics</p>
+</div>
+</div>
+</div>
+<div class="flex-1 px-sm space-y-1 overflow-y-auto scrollbar-hide">
+<nav class="space-y-1">
+<a class="flex items-center gap-sm px-md py-sm cursor-pointer hover:bg-surface-container-high transition-all text-on-surface-variant dark:text-on-primary-container rounded-lg">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm cursor-pointer hover:bg-surface-container-high transition-all text-on-surface-variant dark:text-on-primary-container rounded-lg">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="font-label-md text-label-md">Catalogue</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm cursor-pointer hover:bg-surface-container-high transition-all text-on-surface-variant dark:text-on-primary-container rounded-lg">
+<span class="material-symbols-outlined">directions_car</span>
+<span class="font-label-md text-label-md">Vehicle Stock</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm cursor-pointer hover:bg-surface-container-high transition-all text-on-surface-variant dark:text-on-primary-container rounded-lg">
+<span class="material-symbols-outlined">event_available</span>
+<span class="font-label-md text-label-md">Reservations</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm cursor-pointer hover:bg-surface-container-high transition-all text-on-surface-variant dark:text-on-primary-container rounded-lg">
+<span class="material-symbols-outlined">admin_panel_settings</span>
+<span class="font-label-md text-label-md">Supervision</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm cursor-pointer hover:bg-surface-container-high transition-all text-on-surface-variant dark:text-on-primary-container rounded-lg">
+<span class="material-symbols-outlined">import_export</span>
+<span class="font-label-md text-label-md">Stock Import</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm cursor-pointer hover:bg-surface-container-high transition-all text-on-surface-variant dark:text-on-primary-container rounded-lg">
+<span class="material-symbols-outlined">history</span>
+<span class="font-label-md text-label-md">Activity Log</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm cursor-pointer bg-secondary-container dark:bg-on-secondary-fixed-variant text-on-secondary-container dark:text-on-secondary font-semibold rounded-lg">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-md text-label-md">Users</span>
+</a>
+</nav>
+<div class="mt-xl px-md">
+<button class="w-full bg-primary text-on-primary py-sm rounded-lg font-label-md text-label-md transition-all active:scale-95 flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                    New Reservation
+                </button>
+</div>
+</div>
+<div class="px-sm py-lg border-t border-outline-variant space-y-1">
+<a class="flex items-center gap-sm px-md py-sm cursor-pointer hover:bg-surface-container-high transition-all text-on-surface-variant rounded-lg">
+<span class="material-symbols-outlined">help</span>
+<span class="font-label-md text-label-md">Help</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm cursor-pointer hover:bg-error-container text-error transition-all rounded-lg">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-md text-label-md">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="md:ml-[240px] pt-16 min-h-screen">
+<div class="p-lg max-w-[1200px] mx-auto">
+<!-- Page Header -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-md mb-xl">
+<div>
+<h1 class="font-display-lg text-display-lg text-primary mb-xs">User Management</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Control access levels and manage personnel accounts across the logistics network.</p>
+</div>
+<button class="bg-primary text-on-primary px-lg py-md rounded-lg font-label-md text-label-md flex items-center gap-sm shadow-sm hover:opacity-90 transition-all" onclick="document.getElementById('inviteModal').classList.remove('hidden')">
+<span class="material-symbols-outlined">person_add</span>
+                    Invite User
+                </button>
+</div>
+<!-- Bento Stats Grid -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-md mb-xl">
+<div class="bg-white p-lg border border-outline-variant rounded-lg flex flex-col justify-between h-32">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Total Users</span>
+<div class="flex items-baseline gap-xs">
+<span class="font-display-lg text-display-lg">1,284</span>
+<span class="text-on-tertiary-container font-bold text-xs">+12%</span>
+</div>
+</div>
+<div class="bg-white p-lg border border-outline-variant rounded-lg flex flex-col justify-between h-32">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Active Now</span>
+<div class="flex items-baseline gap-xs">
+<span class="font-display-lg text-display-lg">86</span>
+<div class="w-2 h-2 bg-on-tertiary-container rounded-full animate-pulse ml-xs"></div>
+</div>
+</div>
+<div class="bg-white p-lg border border-outline-variant rounded-lg flex flex-col justify-between h-32">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Admins</span>
+<div class="flex items-baseline gap-xs">
+<span class="font-display-lg text-display-lg">24</span>
+<span class="text-on-surface-variant font-medium text-xs">Security focus</span>
+</div>
+</div>
+<div class="bg-white p-lg border border-outline-variant rounded-lg flex flex-col justify-between h-32">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Pending Invites</span>
+<div class="flex items-baseline gap-xs">
+<span class="font-display-lg text-display-lg">18</span>
+<span class="text-error font-bold text-xs">Expire soon</span>
+</div>
+</div>
+</div>
+<!-- Directory Section -->
+<div class="bg-white border border-outline-variant rounded-lg overflow-hidden mb-xl">
+<div class="px-lg py-md border-b border-outline-variant flex items-center justify-between bg-surface-container-lowest">
+<h3 class="font-headline-sm text-headline-sm">User Directory</h3>
+<div class="flex items-center gap-sm">
+<button class="flex items-center gap-xs px-sm py-1 border border-outline-variant rounded text-label-md font-label-md hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+                            Filter
+                        </button>
+<button class="flex items-center gap-xs px-sm py-1 border border-outline-variant rounded text-label-md font-label-md hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                            Export
+                        </button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="px-lg py-sm font-label-md text-label-md text-on-surface-variant">USER</th>
+<th class="px-lg py-sm font-label-md text-label-md text-on-surface-variant">ROLE</th>
+<th class="px-lg py-sm font-label-md text-label-md text-on-surface-variant">STATUS</th>
+<th class="px-lg py-sm font-label-md text-label-md text-on-surface-variant">LAST LOGIN</th>
+<th class="px-lg py-sm font-label-md text-label-md text-on-surface-variant">ACTIONS</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="table-row-hover transition-colors">
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center font-bold text-secondary">AM</div>
+<div>
+<p class="font-headline-sm text-body-lg font-bold">Alexander Mercer</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">a.mercer@logistics-hub.com</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="px-sm py-1 rounded bg-surface-container-highest text-on-surface font-label-md text-label-md">Admin</span>
+</td>
+<td class="px-lg py-md">
+<span class="inline-flex items-center gap-xs px-sm py-1 rounded-full bg-tertiary-fixed-dim/20 text-on-tertiary-fixed-variant font-label-md text-label-md">
+<span class="w-2 h-2 bg-on-tertiary-container rounded-full"></span>
+                                        Active
+                                    </span>
+</td>
+<td class="px-lg py-md font-body-md text-body-md text-on-surface-variant">
+                                    Today, 09:42 AM
+                                </td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-md">
+<button class="text-primary hover:underline font-label-md text-label-md">Edit</button>
+<button class="text-outline hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]">lock_reset</span></button>
+</div>
+</td>
+</tr>
+<tr class="table-row-hover transition-colors">
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center font-bold text-primary">SC</div>
+<div>
+<p class="font-headline-sm text-body-lg font-bold">Sarah Chen</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">s.chen@logistics-hub.com</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="px-sm py-1 rounded bg-secondary-container text-on-secondary-container font-label-md text-label-md">Sales</span>
+</td>
+<td class="px-lg py-md">
+<span class="inline-flex items-center gap-xs px-sm py-1 rounded-full bg-tertiary-fixed-dim/20 text-on-tertiary-fixed-variant font-label-md text-label-md">
+<span class="w-2 h-2 bg-on-tertiary-container rounded-full"></span>
+                                        Active
+                                    </span>
+</td>
+<td class="px-lg py-md font-body-md text-body-md text-on-surface-variant">
+                                    Yesterday, 14:15 PM
+                                </td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-md">
+<button class="text-primary hover:underline font-label-md text-label-md">Edit</button>
+<button class="text-outline hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]">lock_reset</span></button>
+</div>
+</td>
+</tr>
+<tr class="table-row-hover transition-colors">
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-outline-variant flex items-center justify-center font-bold text-on-surface-variant">RH</div>
+<div>
+<p class="font-headline-sm text-body-lg font-bold">Robert Hoffman</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">r.hoffman@logistics-hub.com</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="px-sm py-1 rounded bg-tertiary-fixed text-on-tertiary-fixed font-label-md text-label-md">Logistics</span>
+</td>
+<td class="px-lg py-md">
+<span class="inline-flex items-center gap-xs px-sm py-1 rounded-full bg-error-container text-on-error-container font-label-md text-label-md">
+<span class="w-2 h-2 bg-error rounded-full"></span>
+                                        Deactivated
+                                    </span>
+</td>
+<td class="px-lg py-md font-body-md text-body-md text-on-surface-variant">
+                                    Oct 12, 2023
+                                </td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-md">
+<button class="text-primary hover:underline font-label-md text-label-md">Activate</button>
+<button class="text-outline hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]">delete</span></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-lg py-md bg-surface-container-low border-t border-outline-variant flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Showing 1-10 of 1,284 users</span>
+<div class="flex gap-sm">
+<button class="p-2 rounded border border-outline-variant hover:bg-surface-variant transition-colors"><span class="material-symbols-outlined text-[18px]">chevron_left</span></button>
+<button class="p-2 rounded border border-outline-variant hover:bg-surface-variant transition-colors"><span class="material-symbols-outlined text-[18px]">chevron_right</span></button>
+</div>
+</div>
+</div>
+<!-- Role Management and Security -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-xl">
+<!-- Role Editor -->
+<div class="bg-white border border-outline-variant rounded-lg p-lg">
+<div class="flex items-center justify-between mb-lg">
+<h3 class="font-headline-sm text-headline-sm">Role Permissions</h3>
+<button class="text-primary font-label-md text-label-md hover:underline">Manage All Roles</button>
+</div>
+<div class="space-y-md">
+<div class="p-md border border-outline-variant rounded-lg bg-surface-container-low">
+<div class="flex items-center justify-between mb-sm">
+<span class="font-bold font-body-lg text-body-lg">Logistics Lead</span>
+<span class="text-on-surface-variant font-label-md text-label-md">12 Users</span>
+</div>
+<div class="flex flex-wrap gap-xs">
+<span class="px-xs py-0.5 bg-white border border-outline-variant text-[10px] uppercase font-bold text-on-surface-variant rounded">Inventory Access</span>
+<span class="px-xs py-0.5 bg-white border border-outline-variant text-[10px] uppercase font-bold text-on-surface-variant rounded">Shipment Control</span>
+<span class="px-xs py-0.5 bg-white border border-outline-variant text-[10px] uppercase font-bold text-on-surface-variant rounded">Report Export</span>
+</div>
+<button class="mt-md w-full py-sm border-t border-outline-variant text-center font-label-md text-label-md text-primary hover:bg-surface-container-high transition-colors">Edit Group Permissions</button>
+</div>
+<div class="p-md border border-outline-variant rounded-lg">
+<div class="flex items-center justify-between mb-sm">
+<span class="font-bold font-body-lg text-body-lg">Regional Sales</span>
+<span class="text-on-surface-variant font-label-md text-label-md">45 Users</span>
+</div>
+<div class="flex flex-wrap gap-xs">
+<span class="px-xs py-0.5 bg-surface-container-low border border-outline-variant text-[10px] uppercase font-bold text-on-surface-variant rounded">Lead Tracking</span>
+<span class="px-xs py-0.5 bg-surface-container-low border border-outline-variant text-[10px] uppercase font-bold text-on-surface-variant rounded">CRM Write</span>
+</div>
+<button class="mt-md w-full py-sm border-t border-outline-variant text-center font-label-md text-label-md text-primary hover:bg-surface-container-high transition-colors">Edit Group Permissions</button>
+</div>
+</div>
+</div>
+<!-- Security Events -->
+<div class="bg-white border border-outline-variant rounded-lg p-lg">
+<div class="flex items-center justify-between mb-lg">
+<h3 class="font-headline-sm text-headline-sm">Security &amp; Audit</h3>
+<span class="px-sm py-1 bg-on-tertiary-container/10 text-on-tertiary-container font-label-md text-label-md rounded">Real-time Feed</span>
+</div>
+<div class="space-y-lg relative">
+<!-- Logistics Timeline style audit log -->
+<div class="flex gap-md relative">
+<div class="flex flex-col items-center">
+<div class="w-8 h-8 rounded-full bg-error-container flex items-center justify-center text-error">
+<span class="material-symbols-outlined text-[18px]">warning</span>
+</div>
+<div class="w-0.5 h-full bg-outline-variant absolute top-8"></div>
+</div>
+<div class="pb-md">
+<p class="font-body-md text-body-md font-bold">Failed Login Attempt</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">User: j.doe@logistics.hub (IP: 192.168.1.45)</p>
+<p class="text-[11px] text-outline font-medium mt-xs uppercase">2 minutes ago</p>
+</div>
+</div>
+<div class="flex gap-md relative">
+<div class="flex flex-col items-center">
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">vpn_key</span>
+</div>
+<div class="w-0.5 h-full bg-outline-variant absolute top-8"></div>
+</div>
+<div class="pb-md">
+<p class="font-body-md text-body-md font-bold">Password Reset Triggered</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Admin Alexander Mercer reset password for Sarah Chen.</p>
+<p class="text-[11px] text-outline font-medium mt-xs uppercase">1 hour ago</p>
+</div>
+</div>
+<div class="flex gap-md">
+<div class="flex flex-col items-center">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-[18px]">person_add</span>
+</div>
+</div>
+<div>
+<p class="font-body-md text-body-md font-bold">New User Invited</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Mark Thompson (Regional Sales) was invited to join.</p>
+<p class="text-[11px] text-outline font-medium mt-xs uppercase">4 hours ago</p>
+</div>
+</div>
+</div>
+<button class="mt-xl w-full py-md bg-surface-container-low border border-outline-variant rounded-lg font-label-md text-label-md hover:bg-surface-variant transition-colors">View All Audit Logs</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Invite Modal (Hidden by Default) -->
+<div class="hidden fixed inset-0 z-[100] flex items-center justify-center p-md" id="inviteModal">
+<div class="absolute inset-0 bg-primary/40 backdrop-blur-sm" onclick="document.getElementById('inviteModal').classList.add('hidden')"></div>
+<div class="relative bg-white w-full max-w-md rounded-xl shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-300">
+<div class="px-lg py-md border-b border-outline-variant flex items-center justify-between bg-surface-container-low">
+<h4 class="font-headline-sm text-headline-sm">Invite New User</h4>
+<button class="material-symbols-outlined text-outline hover:text-primary transition-colors" onclick="document.getElementById('inviteModal').classList.add('hidden')">close</button>
+</div>
+<div class="p-lg space-y-md">
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-xs">Full Name</label>
+<input class="w-full px-md py-sm border border-outline-variant rounded focus:ring-1 focus:ring-primary focus:outline-none" placeholder="e.g. John Smith" type="text"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-xs">Professional Email</label>
+<input class="w-full px-md py-sm border border-outline-variant rounded focus:ring-1 focus:ring-primary focus:outline-none" placeholder="j.smith@logistics-hub.com" type="email"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-xs">Assign Role</label>
+<select class="w-full px-md py-sm border border-outline-variant rounded focus:ring-1 focus:ring-primary focus:outline-none">
+<option>Logistics</option>
+<option>Sales</option>
+<option>Admin</option>
+</select>
+</div>
+<div class="pt-lg flex items-center gap-md">
+<button class="flex-1 py-md border border-outline-variant rounded font-label-md text-label-md hover:bg-surface-container-low transition-colors" onclick="document.getElementById('inviteModal').classList.add('hidden')">Cancel</button>
+<button class="flex-1 py-md bg-primary text-on-primary rounded font-label-md text-label-md hover:opacity-90 transition-all">Send Invitation</button>
+</div>
+</div>
+</div>
+</div>
+<script>
+        // Simple interactivity for demonstration
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function() {
+                // This is a mockup; in a real app, this would handle routing
+                console.log('Navigating to: ' + this.innerText.trim());
+            });
+        });
+
+        // Close modal on escape key
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                document.getElementById('inviteModal').classList.add('hidden');
+            }
+        });
+    </script>
+</body></html>

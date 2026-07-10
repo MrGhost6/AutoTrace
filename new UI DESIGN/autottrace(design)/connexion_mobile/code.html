@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>FleetSync - Connexion</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-tint": "#565e74",
+                    "tertiary-fixed": "#cce5ff",
+                    "tertiary": "#000000",
+                    "on-error-container": "#93000a",
+                    "tertiary-container": "#001d31",
+                    "on-secondary-fixed": "#0d1c2f",
+                    "on-tertiary-container": "#188ace",
+                    "surface-bright": "#f8f9ff",
+                    "surface-container-high": "#dce9ff",
+                    "on-primary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "primary-container": "#131b2e",
+                    "tertiary-fixed-dim": "#93ccff",
+                    "on-background": "#0b1c30",
+                    "on-tertiary-fixed-variant": "#004b73",
+                    "on-error": "#ffffff",
+                    "on-surface": "#0b1c30",
+                    "error-container": "#ffdad6",
+                    "on-secondary-container": "#57657b",
+                    "on-secondary": "#ffffff",
+                    "outline": "#76777d",
+                    "secondary-fixed-dim": "#b9c7e0",
+                    "secondary": "#515f74",
+                    "surface-container": "#e5eeff",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "secondary-fixed": "#d5e3fd",
+                    "primary": "#000000",
+                    "inverse-primary": "#bec6e0",
+                    "surface-dim": "#cbdbf5",
+                    "surface": "#f8f9ff",
+                    "inverse-surface": "#213145",
+                    "on-tertiary": "#ffffff",
+                    "primary-fixed-dim": "#bec6e0",
+                    "background": "#f8f9ff",
+                    "inverse-on-surface": "#eaf1ff",
+                    "on-secondary-fixed-variant": "#3a485c",
+                    "on-primary-container": "#7c839b",
+                    "on-tertiary-fixed": "#001d31",
+                    "primary-fixed": "#dae2fd",
+                    "surface-container-highest": "#d3e4fe",
+                    "on-surface-variant": "#45464d",
+                    "on-primary-fixed": "#131b2e",
+                    "outline-variant": "#c6c6cd",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-container": "#d5e3fd",
+                    "surface-variant": "#d3e4fe",
+                    "surface-container-low": "#eff4ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "touch-target-min": "48px",
+                    "margin-mobile": "1rem",
+                    "stack-md": "1rem",
+                    "gutter-mobile": "0.75rem",
+                    "stack-sm": "0.5rem",
+                    "stack-lg": "1.5rem"
+            },
+            "fontFamily": {
+                    "label-md": ["Public Sans"],
+                    "headline-md-mobile": ["Public Sans"],
+                    "body-md": ["Public Sans"],
+                    "body-lg": ["Public Sans"],
+                    "data-tabular": ["Public Sans"],
+                    "headline-lg-mobile": ["Public Sans"]
+            },
+            "fontSize": {
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-md-mobile": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "data-tabular": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            font-family: 'Public Sans', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+        }
+        /* Custom focused state for inputs */
+        input:focus {
+            outline: none;
+            box-shadow: none;
+            border-color: #000000 !important;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col items-center justify-center relative px-margin-mobile">
+<!-- Atmospheric Background Overlay -->
+<div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+<div class="absolute -top-24 -left-24 w-64 h-64 bg-surface-container-high rounded-full blur-3xl opacity-50"></div>
+<div class="absolute top-1/2 -right-32 w-80 h-80 bg-surface-variant rounded-full blur-3xl opacity-30"></div>
+<div class="absolute bottom-0 left-1/4 w-full h-1/2 bg-gradient-to-t from-surface-container-low to-transparent opacity-40"></div>
+</div>
+<!-- Login Container -->
+<main class="w-full max-w-sm z-10 animate-in fade-in slide-in-from-bottom-4 duration-700">
+<!-- Brand Identity Section -->
+<div class="flex flex-col items-center mb-stack-lg text-center">
+<div class="mb-4 w-16 h-16 bg-primary-container rounded-xl flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-on-primary text-4xl" style="font-variation-settings: 'FILL' 1;">local_shipping</span>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-2">FleetSync</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Connectez-vous à votre console de gestion</p>
+</div>
+<!-- Login Form -->
+<form class="space-y-stack-md bg-surface-container-lowest p-stack-lg rounded-xl border border-outline-variant shadow-sm" onsubmit="return false">
+<!-- Email Field -->
+<div class="space-y-stack-sm">
+<label class="font-label-md text-label-md text-on-surface-variant px-1" for="email">Email professionnel</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">mail</span>
+<input class="w-full h-touch-target-min pl-10 pr-4 bg-surface border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface placeholder:text-outline focus:ring-0 transition-colors" id="email" placeholder="nom@entreprise.com" type="email"/>
+</div>
+</div>
+<!-- Password Field -->
+<div class="space-y-stack-sm">
+<label class="font-label-md text-label-md text-on-surface-variant px-1" for="password">Mot de passe</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">lock</span>
+<input class="w-full h-touch-target-min pl-10 pr-12 bg-surface border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface placeholder:text-outline focus:ring-0 transition-colors" id="password" placeholder="••••••••" type="password"/>
+<button class="absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant active:scale-95 transition-transform" onclick="togglePassword()" type="button">
+<span class="material-symbols-outlined" id="pass-toggle-icon">visibility</span>
+</button>
+</div>
+</div>
+<!-- Remember & Forgot -->
+<div class="flex items-center justify-between pt-1">
+<label class="flex items-center space-x-2 cursor-pointer group">
+<div class="relative flex items-center">
+<input class="peer hidden" type="checkbox"/>
+<div class="w-5 h-5 border-2 border-outline-variant rounded peer-checked:bg-primary peer-checked:border-primary transition-all"></div>
+<span class="material-symbols-outlined absolute text-white text-base opacity-0 peer-checked:opacity-100 left-0.5 top-0.5 pointer-events-none">check</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant group-hover:text-on-surface transition-colors">Rester connecté</span>
+</label>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">Oublié ?</a>
+</div>
+<!-- Primary Action -->
+<button class="w-full h-touch-target-min mt-stack-md bg-primary text-on-primary font-label-md text-label-md rounded-lg uppercase tracking-wider flex items-center justify-center space-x-2 active:scale-[0.98] transition-all hover:bg-primary-container shadow-md" type="submit">
+<span>Se connecter</span>
+<span class="material-symbols-outlined text-lg">arrow_forward</span>
+</button>
+</form>
+<!-- Secondary Navigation/Help -->
+<div class="mt-stack-lg flex flex-col items-center space-y-stack-sm text-center">
+<p class="font-body-md text-body-md text-on-surface-variant">Accès restreint au personnel autorisé.</p>
+<div class="flex items-center space-x-4">
+<a class="font-label-md text-label-md text-on-secondary-container hover:text-primary transition-colors flex items-center gap-1" href="#">
+<span class="material-symbols-outlined text-sm">support_agent</span>
+                    Assistance
+                </a>
+<span class="w-1 h-1 bg-outline-variant rounded-full"></span>
+<a class="font-label-md text-label-md text-on-secondary-container hover:text-primary transition-colors flex items-center gap-1" href="#">
+<span class="material-symbols-outlined text-sm">language</span>
+                    Français
+                </a>
+</div>
+</div>
+</main>
+<!-- Visual Anchor / Industrial Image -->
+<div class="mt-12 w-full max-w-sm rounded-2xl overflow-hidden relative h-40 border border-outline-variant opacity-80 z-10 shadow-lg">
+<div class="w-full h-full bg-cover bg-center" data-alt="A cinematic, low-angle shot of a high-tech logistics hub at dusk. Sleek black delivery trucks are neatly aligned in a modern warehouse loading bay with cool blue and grey industrial lighting. The atmosphere is professional, efficient, and technologically advanced, echoing a modern corporate fleet management environment with crisp reflections and sharp geometric lines." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuChOtCWBCJIqTwWnZLtxXJycVrpFW-gavzCwexnNOFzTBr7Odqurb5zwW9FrkhvHBczGv_SXnRnGUPKH_6Auhy1rRpqDw7tjHmgh8o3SeihfMiRbn9iZYekbEtU7Bz6VQsc57Y-AGMrM2o7of2iW2F6alQ51U3D-PjHRO-Q8KNftpFXrfqcM7my_ppLWILl0LOqaFGrwZR7bNxZTFnu6-bZ4s49OkULIXfYiHhm_DjHy535fHa7Qc_jUkRKn8cqzs8v5k_5RVVQ62v8')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-primary-container/60 to-transparent"></div>
+<div class="absolute bottom-4 left-4">
+<div class="bg-primary/80 backdrop-blur-md px-3 py-1 rounded-full border border-on-primary/20">
+<span class="font-label-md text-label-md text-on-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">verified</span>
+                    Système Sécurisé
+                </span>
+</div>
+</div>
+</div>
+<!-- Micro-interaction Script -->
+<script>
+        function togglePassword() {
+            const input = document.getElementById('password');
+            const icon = document.getElementById('pass-toggle-icon');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.textContent = 'visibility_off';
+            } else {
+                input.type = 'password';
+                icon.textContent = 'visibility';
+            }
+        }
+
+        // Add a subtle parallax effect to the login container on move (subtle)
+        document.addEventListener('mousemove', (e) => {
+            if (window.innerWidth < 768) return;
+            const moveX = (e.clientX - window.innerWidth / 2) / 50;
+            const moveY = (e.clientY - window.innerHeight / 2) / 50;
+            document.querySelector('main').style.transform = `translate(${moveX}px, ${moveY}px)`;
+        });
+    </script>
+</body></html>

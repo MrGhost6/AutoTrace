@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Connexion | Fleet Manager Enterprise</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary": "#515f74",
+                    "primary-fixed-dim": "#bec6e0",
+                    "surface-tint": "#565e74",
+                    "on-secondary-container": "#57657b",
+                    "tertiary-fixed-dim": "#4edea3",
+                    "surface-container-high": "#eae7e9",
+                    "tertiary-container": "#002113",
+                    "on-primary-fixed": "#131b2e",
+                    "primary-container": "#131b2e",
+                    "tertiary": "#000000",
+                    "tertiary-fixed": "#6ffbbe",
+                    "error": "#ba1a1a",
+                    "surface-dim": "#dcd9db",
+                    "surface-container": "#f0edef",
+                    "on-error": "#ffffff",
+                    "surface-bright": "#fcf8fa",
+                    "on-tertiary-fixed": "#002113",
+                    "primary": "#000000",
+                    "on-surface": "#1b1b1d",
+                    "on-tertiary-fixed-variant": "#005236",
+                    "on-secondary-fixed": "#0d1c2f",
+                    "on-secondary": "#ffffff",
+                    "outline-variant": "#c6c6cd",
+                    "on-tertiary-container": "#009668",
+                    "background": "#fcf8fa",
+                    "outline": "#76777d",
+                    "primary-fixed": "#dae2fd",
+                    "inverse-primary": "#bec6e0",
+                    "on-primary-container": "#7c839b",
+                    "on-surface-variant": "#45464d",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed-variant": "#3a485c",
+                    "secondary-fixed": "#d5e3fd",
+                    "on-error-container": "#93000a",
+                    "surface-variant": "#e4e2e4",
+                    "surface": "#fcf8fa",
+                    "secondary-fixed-dim": "#b9c7e0",
+                    "surface-container-low": "#f6f3f5",
+                    "inverse-surface": "#303032",
+                    "error-container": "#ffdad6",
+                    "surface-container-highest": "#e4e2e4",
+                    "inverse-on-surface": "#f3f0f2",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "secondary-container": "#d5e3fd",
+                    "on-background": "#1b1b1d"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "md": "16px",
+                    "base": "4px",
+                    "sm": "8px",
+                    "xl": "32px",
+                    "xs": "4px",
+                    "container-max": "1440px",
+                    "gutter": "16px",
+                    "lg": "24px"
+            },
+            "fontFamily": {
+                    "label-md": ["Inter"],
+                    "data-mono": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "headline-sm": ["Inter"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "data-mono": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                    "display-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fcf8fa;
+        }
+        .login-card {
+            box-shadow: 0px 4px 12px rgba(15, 23, 42, 0.08);
+            border: 1px solid #E2E8F0;
+        }
+        .bg-overlay {
+            background: linear-gradient(rgba(252, 248, 250, 0.85), rgba(252, 248, 250, 0.95));
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-md relative overflow-hidden">
+<!-- Background Image Layer -->
+<div class="absolute inset-0 z-0" data-alt="A wide-angle, high-resolution photograph of a futuristic logistics terminal at dawn. Rows of high-end commercial vehicles and semi-trucks are parked in perfect alignment across a clean, grey concrete apron. The lighting is soft and cinematic, with cool blue tones and subtle golden hour highlights on metallic surfaces. The overall aesthetic is professional, secure, and technologically advanced, mirroring a premium corporate fleet management environment." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDBUNOLxZhCkw28VHyzjiIbSodXO9r1LqJJqsXF0wq-t6Ef8p_3tn6Mu2hSLB-xiZKYj6pqvJk2bNgCKhk-Zs1tHPCFJwlOG6NyEDuf0MAhKnUNapgRcXLV_PbRMVGvpD72xYWTRhKwr1nxekKKPuA00C9Qaguec5-kYotidKIOZED_0jMW5ejFEP14m_5hh-nQX-Z8OLNkCBAoNBpWGJYCb43bCJXGRBtAys-gBWqmovuCOuv82rmT1h0ARLM11wzAEJcLq46Ug5W_')">
+</div>
+<!-- Tonal Overlay for Readability -->
+<div class="absolute inset-0 z-10 bg-overlay backdrop-blur-sm"></div>
+<!-- Login Container -->
+<main class="relative z-20 w-full max-w-[440px]">
+<div class="login-card bg-surface-container-lowest rounded-xl p-xl flex flex-col items-center">
+<!-- Brand Identity -->
+<div class="mb-lg text-center">
+<div class="w-16 h-16 bg-primary rounded-lg flex items-center justify-center mb-md mx-auto">
+<span class="material-symbols-outlined text-on-primary text-[32px]" data-icon="directions_car">directions_car</span>
+</div>
+<h1 class="font-headline-md text-headline-md text-primary tracking-tight">Fleet Manager</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-xs">Enterprise Logistics Platform</p>
+</div>
+<!-- Login Form -->
+<form action="#" class="w-full space-y-lg" method="POST" onsubmit="return false;">
+<!-- Email Input -->
+<div class="space-y-sm">
+<label class="font-label-md text-label-md text-on-surface-variant block" for="email">ADRESSE E-MAIL</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors" data-icon="mail">mail</span>
+<input class="w-full pl-[48px] pr-md py-md bg-surface border border-outline-variant rounded-lg font-body-md text-body-md focus:ring-1 focus:ring-primary focus:border-primary outline-none transition-all placeholder:text-outline-variant" id="email" name="email" placeholder="nom@entreprise.com" required="" type="email"/>
+</div>
+</div>
+<!-- Password Input -->
+<div class="space-y-sm">
+<div class="flex justify-between items-center">
+<label class="font-label-md text-label-md text-on-surface-variant block" for="password">MOT DE PASSE</label>
+</div>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors" data-icon="lock">lock</span>
+<input class="w-full pl-[48px] pr-md py-md bg-surface border border-outline-variant rounded-lg font-body-md text-body-md focus:ring-1 focus:ring-primary focus:border-primary outline-none transition-all placeholder:text-outline-variant" id="password" name="password" placeholder="••••••••" required="" type="password"/>
+</div>
+</div>
+<!-- Form Utilities -->
+<div class="flex items-center justify-between">
+<label class="flex items-center gap-sm cursor-pointer select-none">
+<input class="w-4 h-4 rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Se souvenir de moi</span>
+</label>
+<a class="font-label-md text-label-md text-primary hover:underline transition-all" href="#">Mot de passe oublié ?</a>
+</div>
+<!-- Action Button -->
+<button class="w-full bg-primary text-on-primary py-md rounded-lg font-headline-sm text-headline-sm hover:bg-on-primary-container active:scale-[0.98] transition-all flex items-center justify-center gap-sm shadow-sm" type="submit">
+                    Se connecter
+                    <span class="material-symbols-outlined text-[20px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</form>
+<!-- Secondary Actions -->
+<div class="mt-xl pt-lg border-t border-outline-variant w-full text-center">
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                    Problème d'accès ? 
+                    <a class="text-primary font-semibold hover:underline" href="#">Contacter le support</a>
+</p>
+</div>
+</div>
+<!-- Footer Legal/Info -->
+<footer class="mt-lg text-center px-md">
+<p class="font-label-md text-label-md text-on-surface-variant/60 uppercase tracking-widest">
+                © 2024 Enterprise Logistics Solutions. Sécurisé par SSL.
+            </p>
+</footer>
+</main>
+<!-- Micro-interaction Script -->
+<script>
+        document.querySelectorAll('input').forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.parentElement.classList.add('scale-[1.01]');
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.parentElement.classList.remove('scale-[1.01]');
+            });
+        });
+
+        // Simple visual feedback for button
+        const btn = document.querySelector('button');
+        btn.addEventListener('click', () => {
+            btn.innerHTML = `
+                <svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                Connexion en cours...
+            `;
+            btn.classList.add('opacity-80', 'cursor-not-allowed');
+            setTimeout(() => {
+                location.reload(); // Simulate redirect/reset
+            }, 1500);
+        });
+    </script>
+</body></html>

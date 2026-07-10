@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Catalogue | Chef Commercial Hub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary": "#515f74",
+                        "primary-fixed-dim": "#bec6e0",
+                        "surface-tint": "#565e74",
+                        "on-secondary-container": "#57657b",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "surface-container-high": "#eae7e9",
+                        "tertiary-container": "#002113",
+                        "on-primary-fixed": "#131b2e",
+                        "primary-container": "#131b2e",
+                        "tertiary": "#000000",
+                        "tertiary-fixed": "#6ffbbe",
+                        "error": "#ba1a1a",
+                        "surface-dim": "#dcd9db",
+                        "surface-container": "#f0edef",
+                        "on-error": "#ffffff",
+                        "surface-bright": "#fcf8fa",
+                        "on-tertiary-fixed": "#002113",
+                        "primary": "#000000",
+                        "on-surface": "#1b1b1d",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "on-secondary-fixed": "#0d1c2f",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#c6c6cd",
+                        "on-tertiary-container": "#009668",
+                        "background": "#fcf8fa",
+                        "outline": "#76777d",
+                        "primary-fixed": "#dae2fd",
+                        "inverse-primary": "#bec6e0",
+                        "on-primary-container": "#7c839b",
+                        "on-surface-variant": "#45464d",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed-variant": "#3a485c",
+                        "secondary-fixed": "#d5e3fd",
+                        "on-error-container": "#93000a",
+                        "surface-variant": "#e4e2e4",
+                        "surface": "#fcf8fa",
+                        "secondary-fixed-dim": "#b9c7e0",
+                        "surface-container-low": "#f6f3f5",
+                        "inverse-surface": "#303032",
+                        "error-container": "#ffdad6",
+                        "surface-container-highest": "#e4e2e4",
+                        "inverse-on-surface": "#f3f0f2",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "secondary-container": "#d5e3fd",
+                        "on-background": "#1b1b1d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "base": "4px",
+                        "sm": "8px",
+                        "xl": "32px",
+                        "xs": "4px",
+                        "container-max": "1440px",
+                        "gutter": "16px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "data-mono": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "data-mono": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                        "display-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen">
+<!-- SideNavBar -->
+<aside class="fixed left-0 h-full w-[240px] bg-surface-container-low dark:bg-primary-container border-r border-outline-variant dark:border-outline flex flex-col py-lg z-50 hidden md:flex">
+<div class="px-md mb-xl flex items-center gap-sm">
+<div class="w-10 h-10 bg-primary flex items-center justify-center rounded-lg">
+<span class="material-symbols-outlined text-on-primary" data-icon="local_shipping">local_shipping</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm font-black text-primary dark:text-on-primary-fixed">Fleet Manager</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Enterprise Logistics</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1 px-sm">
+<!-- Active Tab: Catalogue -->
+<div class="flex items-center gap-sm px-md py-sm cursor-pointer transition-all bg-secondary-container dark:bg-on-secondary-fixed-variant text-on-secondary-container dark:text-on-secondary font-semibold rounded-lg">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span class="font-label-md text-label-md">Catalogue</span>
+</div>
+<div class="flex items-center gap-sm px-md py-sm cursor-pointer transition-all hover:bg-surface-container-high dark:hover:bg-on-primary-fixed-variant text-on-surface-variant dark:text-on-primary-container">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</div>
+<div class="flex items-center gap-sm px-md py-sm cursor-pointer transition-all hover:bg-surface-container-high dark:hover:bg-on-primary-fixed-variant text-on-surface-variant dark:text-on-primary-container">
+<span class="material-symbols-outlined" data-icon="directions_car">directions_car</span>
+<span class="font-label-md text-label-md">Vehicle Stock</span>
+</div>
+<div class="flex items-center gap-sm px-md py-sm cursor-pointer transition-all hover:bg-surface-container-high dark:hover:bg-on-primary-fixed-variant text-on-surface-variant dark:text-on-primary-container">
+<span class="material-symbols-outlined" data-icon="event_available">event_available</span>
+<span class="font-label-md text-label-md">Reservations</span>
+</div>
+<div class="flex items-center gap-sm px-md py-sm cursor-pointer transition-all hover:bg-surface-container-high dark:hover:bg-on-primary-fixed-variant text-on-surface-variant dark:text-on-primary-container">
+<span class="material-symbols-outlined" data-icon="admin_panel_settings">admin_panel_settings</span>
+<span class="font-label-md text-label-md">Supervision</span>
+</div>
+</nav>
+<div class="mt-auto px-sm border-t border-outline-variant pt-md">
+<button class="w-full bg-primary text-on-primary font-label-md text-label-md py-sm rounded-lg flex items-center justify-center gap-xs mb-md hover:opacity-90 active:opacity-80 transition-all">
+<span class="material-symbols-outlined text-[18px]" data-icon="add">add</span>
+                New Reservation
+            </button>
+<div class="flex items-center gap-sm px-md py-sm cursor-pointer transition-all hover:bg-surface-container-high text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-label-md text-label-md">Help</span>
+</div>
+<div class="flex items-center gap-sm px-md py-sm cursor-pointer transition-all hover:bg-surface-container-high text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-label-md text-label-md">Logout</span>
+</div>
+</div>
+</aside>
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-40 bg-surface dark:bg-surface-container-high border-b border-outline-variant dark:border-outline md:pl-[240px]">
+<div class="flex justify-between items-center px-lg py-sm w-full max-w-container-max mx-auto">
+<div class="flex items-center gap-lg">
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-on-primary-fixed">Chef Commercial Hub</h1>
+<div class="hidden lg:flex gap-md">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Dashboard</a>
+<a class="font-body-md text-body-md text-primary dark:text-on-primary-fixed border-b-2 border-primary font-bold pb-1" href="#">Stock</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">History</a>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="pl-xl pr-md py-xs bg-surface-container-low border border-outline-variant rounded-full text-body-sm font-body-sm focus:outline-none focus:border-primary w-64" placeholder="Search fleet..." type="text"/>
+</div>
+<button class="p-xs rounded-full hover:bg-surface-container-high transition-colors cursor-pointer active:opacity-80">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-xs rounded-full hover:bg-surface-container-high transition-colors cursor-pointer active:opacity-80">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="Professional headshot of a commercial fleet manager, high-quality corporate photography, clean background, sharp focus, professional lighting, modern business attire, friendly yet authoritative expression." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvBK9UhHvLAksZxAjAAjpPBcdrn2i2IrMngwRmD_mxTohwuM6e2VZdaHJDN3PR_O5ZouuXFNjHRWZj3ESix45LV7KST0p16AR58m5B4KmKbRnrzxw3q2E70Ag_pA4gETjwDhnw2G5FtYDe--D8anIsZiz8os_8pwW2BXIlHaOsgJRlOPYRLwFCGA3K8QmZfc-09Bmt94b51iOvV52Zp0hpJdK1tawHK-BygkzrZtb6FoofARj2hTRD5BYqc94AUtuMQzKexl6SOGWm"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="pt-[72px] md:pl-[240px] min-h-screen">
+<div class="p-lg max-w-container-max mx-auto">
+<!-- Header & Filter Row -->
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-md mb-xl">
+<div>
+<nav class="flex text-on-surface-variant font-label-md text-label-md gap-xs items-center mb-xs">
+<span>Inventory</span>
+<span class="material-symbols-outlined text-[14px]" data-icon="chevron_right">chevron_right</span>
+<span class="text-primary font-bold">Commercial Catalogue</span>
+</nav>
+<h2 class="font-display-lg text-display-lg text-primary">High-End Fleet Catalogue</h2>
+<p class="text-on-surface-variant font-body-lg text-body-lg">Curated commercial vehicles for enterprise operations.</p>
+</div>
+<div class="flex flex-wrap gap-sm">
+<div class="flex items-center gap-xs px-md py-sm bg-surface border border-outline-variant rounded-lg cursor-pointer hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="filter_list">filter_list</span>
+<span class="font-label-md text-label-md">Filters</span>
+</div>
+<select class="px-md py-sm bg-surface border border-outline-variant rounded-lg font-label-md text-label-md focus:ring-0 focus:border-primary cursor-pointer">
+<option>Sort by Price: Low to High</option>
+<option>Sort by Price: High to Low</option>
+<option>Newest Arrivals</option>
+<option>Lowest Mileage</option>
+</select>
+</div>
+</div>
+<!-- Quick Category Filter -->
+<div class="flex gap-sm mb-lg overflow-x-auto hide-scrollbar pb-xs">
+<button class="px-lg py-sm bg-primary text-on-primary rounded-full font-label-md text-label-md whitespace-nowrap">All Vehicles</button>
+<button class="px-lg py-sm bg-surface border border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary transition-all rounded-full font-label-md text-label-md whitespace-nowrap">Heavy Duty Trucks</button>
+<button class="px-lg py-sm bg-surface border border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary transition-all rounded-full font-label-md text-label-md whitespace-nowrap">Electric Vans</button>
+<button class="px-lg py-sm bg-surface border border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary transition-all rounded-full font-label-md text-label-md whitespace-nowrap">Refrigerated</button>
+<button class="px-lg py-sm bg-surface border border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary transition-all rounded-full font-label-md text-label-md whitespace-nowrap">Transit Logistics</button>
+</div>
+<!-- Vehicle Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-lg">
+<!-- Vehicle Card 1 -->
+<div class="bg-surface border border-outline-variant rounded-xl overflow-hidden hover:shadow-lg transition-shadow group">
+<div class="relative h-48 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A side-profile shot of a sleek, white 2024 modern commercial delivery van parked in a minimalist urban setting. The lighting is crisp and clear, highlighting the vehicle's aerodynamic design and clean panels. The background features high-end architectural elements in neutral tones, emphasizing a professional corporate vibe." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAboGy86INb3dIfEOOt3kSwVwQ-d2FAVJcEsmPRl6V-jX4l_9z6leKfCBpvKDP6BKq0vemSGecAVt3ICXmNQY3PE4c67wpoa9-09IWMlGRhqhCoIpvq9gb-qhb9XLHRPcjxRYjn4GtLQEL7VP_ZcmHxVV7H1QCtBYIMwa64hqsDtJLP4FSR_S-ZzoBROTwmg-8DMRyJMprM7ALY1syKer7H8VRl1YgReN-OppdkqSfDTGhAaurRSBVImcEeQzV1Y8hha9mHK7yZlptB"/>
+<div class="absolute top-sm right-sm bg-emerald-100 text-emerald-800 px-sm py-xs rounded-full font-label-md text-[10px] uppercase tracking-wider font-bold">Available</div>
+</div>
+<div class="p-md">
+<div class="flex justify-between items-start mb-sm">
+<div>
+<p class="text-outline font-label-md text-[11px] uppercase tracking-widest mb-1">Mercedes-Benz</p>
+<h3 class="font-headline-sm text-headline-sm text-primary">Sprinter 315 CDI</h3>
+</div>
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-primary" data-icon="favorite">favorite</span>
+</div>
+<div class="grid grid-cols-3 gap-xs mb-md border-y border-surface-variant py-sm">
+<div class="flex flex-col">
+<span class="text-outline font-label-md text-[10px] uppercase">Engine</span>
+<span class="font-data-mono text-data-mono text-primary">2.0L Diesel</span>
+</div>
+<div class="flex flex-col border-x border-surface-variant px-xs">
+<span class="text-outline font-label-md text-[10px] uppercase">Year</span>
+<span class="font-data-mono text-data-mono text-primary">2024</span>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-outline font-label-md text-[10px] uppercase">Mileage</span>
+<span class="font-data-mono text-data-mono text-primary">120 mi</span>
+</div>
+</div>
+<div class="flex items-center justify-between mb-md">
+<span class="text-outline font-body-sm text-body-sm">MSRP</span>
+<span class="font-headline-sm text-headline-sm text-primary font-bold">$54,200</span>
+</div>
+<div class="grid grid-cols-2 gap-sm">
+<button class="bg-surface border border-outline-variant text-primary py-sm rounded-lg font-label-md text-label-md hover:bg-surface-container-low transition-colors">View Details</button>
+<button class="bg-primary text-on-primary py-sm rounded-lg font-label-md text-label-md hover:opacity-90 transition-opacity">Reserve Now</button>
+</div>
+</div>
+</div>
+<!-- Vehicle Card 2 -->
+<div class="bg-surface border border-outline-variant rounded-xl overflow-hidden hover:shadow-lg transition-shadow group">
+<div class="relative h-48 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Front view of a powerful heavy-duty silver 2023 industrial truck cab on a clean, light gray asphalt surface. The lighting is dramatic but soft, highlighting metallic textures and the truck's imposing front grille. The overall aesthetic is professional, reliable, and high-stakes enterprise-focused." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSYaUk_0sU5nn0PxRlgnEbt4HBMEq75kO_SjOPS5aXJMZzqQ4OJjphaJsPXnsvnds_BLwl6HEUI6i-12EzHJ4M8d1qLJ1yHsMySIdsmyTnRT0xI9TeulVKsTpZZeWonFqVE4WMHdEfUZYHfpKT8uPltW_UvcPOOo7jBrU-6HOyEHJgvjbhpcBau-cjaWW0sI59CHF4BOwYyZzspBiVjzx1YNWZScwuiuFkJyPipTL94xYVLriuGsoYA3gB_tFilHeMdDcQnJFMCuOm"/>
+<div class="absolute top-sm right-sm bg-amber-100 text-amber-800 px-sm py-xs rounded-full font-label-md text-[10px] uppercase tracking-wider font-bold">Reserved</div>
+</div>
+<div class="p-md">
+<div class="flex justify-between items-start mb-sm">
+<div>
+<p class="text-outline font-label-md text-[11px] uppercase tracking-widest mb-1">Volvo Trucks</p>
+<h3 class="font-headline-sm text-headline-sm text-primary">FH16 Aero Edition</h3>
+</div>
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-primary" data-icon="favorite">favorite</span>
+</div>
+<div class="grid grid-cols-3 gap-xs mb-md border-y border-surface-variant py-sm">
+<div class="flex flex-col">
+<span class="text-outline font-label-md text-[10px] uppercase">Engine</span>
+<span class="font-data-mono text-data-mono text-primary">16.1L 750hp</span>
+</div>
+<div class="flex flex-col border-x border-surface-variant px-xs">
+<span class="text-outline font-label-md text-[10px] uppercase">Year</span>
+<span class="font-data-mono text-data-mono text-primary">2023</span>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-outline font-label-md text-[10px] uppercase">Mileage</span>
+<span class="font-data-mono text-data-mono text-primary">4.2k mi</span>
+</div>
+</div>
+<div class="flex items-center justify-between mb-md">
+<span class="text-outline font-body-sm text-body-sm">MSRP</span>
+<span class="font-headline-sm text-headline-sm text-primary font-bold">$185,500</span>
+</div>
+<div class="grid grid-cols-2 gap-sm">
+<button class="bg-surface border border-outline-variant text-primary py-sm rounded-lg font-label-md text-label-md hover:bg-surface-container-low transition-colors">View Details</button>
+<button class="bg-outline text-on-primary py-sm rounded-lg font-label-md text-label-md cursor-not-allowed opacity-50">Reserved</button>
+</div>
+</div>
+</div>
+<!-- Vehicle Card 3 -->
+<div class="bg-surface border border-outline-variant rounded-xl overflow-hidden hover:shadow-lg transition-shadow group">
+<div class="relative h-48 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A modern, high-roof electric transit van in a clean matte charcoal gray color. Parked next to a high-tech charging station in a bright, modern logistics warehouse. Soft diffused lighting emphasizes the smooth curves and futuristic headlights. Professional commercial photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPxqxNfQbmVB-mXKz_jQFJHdBbNVo43iw-UfqNajvAPJk5bD48rOTj--D8jxRWXuCNCTccnjk0GHe2XGLP5Q8GO6ypc2C_gHL-8ytim_yPDkR3gn1oPX9z14MsRBvL-oaL-aDsawyZtMOGMISr3xB3XW2XBcJIYLHI4wmygj3eXEi6l93baLyokWDLEySooWhgRH9bVoeaFGfwJ-B01kddQePg082vfsWZhbuWlZUNFZJz2i2WUBH6Dwc0lG1DG0snFK8liAegMzlJ"/>
+<div class="absolute top-sm right-sm bg-emerald-100 text-emerald-800 px-sm py-xs rounded-full font-label-md text-[10px] uppercase tracking-wider font-bold">Available</div>
+</div>
+<div class="p-md">
+<div class="flex justify-between items-start mb-sm">
+<div>
+<p class="text-outline font-label-md text-[11px] uppercase tracking-widest mb-1">Ford Commercial</p>
+<h3 class="font-headline-sm text-headline-sm text-primary">E-Transit Cargo</h3>
+</div>
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-primary" data-icon="favorite">favorite</span>
+</div>
+<div class="grid grid-cols-3 gap-xs mb-md border-y border-surface-variant py-sm">
+<div class="flex flex-col">
+<span class="text-outline font-label-md text-[10px] uppercase">Power</span>
+<span class="font-data-mono text-data-mono text-primary">198kW EV</span>
+</div>
+<div class="flex flex-col border-x border-surface-variant px-xs">
+<span class="text-outline font-label-md text-[10px] uppercase">Year</span>
+<span class="font-data-mono text-data-mono text-primary">2024</span>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-outline font-label-md text-[10px] uppercase">Range</span>
+<span class="font-data-mono text-data-mono text-primary">126 mi</span>
+</div>
+</div>
+<div class="flex items-center justify-between mb-md">
+<span class="text-outline font-body-sm text-body-sm">MSRP</span>
+<span class="font-headline-sm text-headline-sm text-primary font-bold">$49,995</span>
+</div>
+<div class="grid grid-cols-2 gap-sm">
+<button class="bg-surface border border-outline-variant text-primary py-sm rounded-lg font-label-md text-label-md hover:bg-surface-container-low transition-colors">View Details</button>
+<button class="bg-primary text-on-primary py-sm rounded-lg font-label-md text-label-md hover:opacity-90 transition-opacity">Reserve Now</button>
+</div>
+</div>
+</div>
+<!-- Vehicle Card 4 -->
+<div class="bg-surface border border-outline-variant rounded-xl overflow-hidden hover:shadow-lg transition-shadow group">
+<div class="relative h-48 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A specialized refrigerated commercial box truck in pristine white, captured during golden hour in a clean suburban business park. The lighting is warm and emphasizes the industrial cooling unit above the cab. Professional automotive commercial photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMYt1kNfFyzHIFBBl9aRyAyZlyv3k3oDPjyQ3mlmOxWiX6nVrw9pp8_ZxXIHyPuOojPkH_NRuCfl3PG2ivyBCahq4-24PlhJ-K439EApX2ztge8Rz3RPAaQPStUvttD2K4-J5L1Q8hE-3gYtqj0laLG5wNVVqejJrRE4uuKndUdh9bBvdHmGW3JQ1srUGiCUEdgDgX_jMyKrtLGNSlly6-1HR04Kge4wuQPql1rbNpntTKkIHUz1Z0-ZhwHtbM_nOGWTrI21ErULm3"/>
+<div class="absolute top-sm right-sm bg-emerald-100 text-emerald-800 px-sm py-xs rounded-full font-label-md text-[10px] uppercase tracking-wider font-bold">Available</div>
+</div>
+<div class="p-md">
+<div class="flex justify-between items-start mb-sm">
+<div>
+<p class="text-outline font-label-md text-[11px] uppercase tracking-widest mb-1">Isuzu Motors</p>
+<h3 class="font-headline-sm text-headline-sm text-primary">NPR-HD Reefer</h3>
+</div>
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-primary" data-icon="favorite">favorite</span>
+</div>
+<div class="grid grid-cols-3 gap-xs mb-md border-y border-surface-variant py-sm">
+<div class="flex flex-col">
+<span class="text-outline font-label-md text-[10px] uppercase">Engine</span>
+<span class="font-data-mono text-data-mono text-primary">5.2L Diesel</span>
+</div>
+<div class="flex flex-col border-x border-surface-variant px-xs">
+<span class="text-outline font-label-md text-[10px] uppercase">Year</span>
+<span class="font-data-mono text-data-mono text-primary">2023</span>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-outline font-label-md text-[10px] uppercase">Mileage</span>
+<span class="font-data-mono text-data-mono text-primary">1.1k mi</span>
+</div>
+</div>
+<div class="flex items-center justify-between mb-md">
+<span class="text-outline font-body-sm text-body-sm">MSRP</span>
+<span class="font-headline-sm text-headline-sm text-primary font-bold">$78,800</span>
+</div>
+<div class="grid grid-cols-2 gap-sm">
+<button class="bg-surface border border-outline-variant text-primary py-sm rounded-lg font-label-md text-label-md hover:bg-surface-container-low transition-colors">View Details</button>
+<button class="bg-primary text-on-primary py-sm rounded-lg font-label-md text-label-md hover:opacity-90 transition-opacity">Reserve Now</button>
+</div>
+</div>
+</div>
+<!-- Repeat Card (Simplified) -->
+<div class="bg-surface border border-outline-variant rounded-xl overflow-hidden hover:shadow-lg transition-shadow group">
+<div class="relative h-48 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A rugged dark blue 4x4 commercial utility pickup truck with a work bed, parked on a clean gravel road in a mountain landscape during sunset. Soft cinematic lighting with deep shadows and warm highlights on the truck's body panels. High-quality professional advertisement style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMG61qpoFbno2w3SmngcFW8-mcgI8zDxNUofU2rGi1N1KIeop5T8UpndXiuaD9PEHctdqY5W12u-qwN7KssxaSDBGh4828OU6LRp7XDoHQiPFkJv5JOUJJx7dN0mFaLkWK72s1EhaQ513NEI20iUi0Dp1Rhd-vo6Y70piuJx3l63OOmzVgNmEikFg6YP24CRb0FD0zLt6pUmGYnkTPiYm2XLyB55tecdyeo0yieOFrRMr4_J0M6E6sSg5ZV6GE1huz1Q_OKfalUQsx"/>
+<div class="absolute top-sm right-sm bg-emerald-100 text-emerald-800 px-sm py-xs rounded-full font-label-md text-[10px] uppercase tracking-wider font-bold">Available</div>
+</div>
+<div class="p-md">
+<div class="flex justify-between items-start mb-sm">
+<div>
+<p class="text-outline font-label-md text-[11px] uppercase tracking-widest mb-1">Ram Commercial</p>
+<h3 class="font-headline-sm text-headline-sm text-primary">3500 Chassis Cab</h3>
+</div>
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-primary" data-icon="favorite">favorite</span>
+</div>
+<div class="grid grid-cols-3 gap-xs mb-md border-y border-surface-variant py-sm">
+<div class="flex flex-col">
+<span class="text-outline font-label-md text-[10px] uppercase">Engine</span>
+<span class="font-data-mono text-data-mono text-primary">6.7L Cummins</span>
+</div>
+<div class="flex flex-col border-x border-surface-variant px-xs">
+<span class="text-outline font-label-md text-[10px] uppercase">Year</span>
+<span class="font-data-mono text-data-mono text-primary">2024</span>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-outline font-label-md text-[10px] uppercase">Mileage</span>
+<span class="font-data-mono text-data-mono text-primary">15 mi</span>
+</div>
+</div>
+<div class="flex items-center justify-between mb-md">
+<span class="text-outline font-body-sm text-body-sm">MSRP</span>
+<span class="font-headline-sm text-headline-sm text-primary font-bold">$62,150</span>
+</div>
+<div class="grid grid-cols-2 gap-sm">
+<button class="bg-surface border border-outline-variant text-primary py-sm rounded-lg font-label-md text-label-md hover:bg-surface-container-low transition-colors">View Details</button>
+<button class="bg-primary text-on-primary py-sm rounded-lg font-label-md text-label-md hover:opacity-90 transition-opacity">Reserve Now</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Pagination/Load More -->
+<div class="mt-xl flex flex-col items-center gap-md">
+<p class="font-body-sm text-body-sm text-on-surface-variant">Showing 5 of 124 vehicles</p>
+<button class="px-xl py-md bg-surface border border-outline-variant text-primary rounded-lg font-label-md text-label-md hover:bg-surface-container-low transition-colors active:opacity-80">
+                    Load More Vehicles
+                </button>
+</div>
+</div>
+</main>
+<!-- Footer Stats (Floating task-focused) -->
+<div class="fixed bottom-lg right-lg z-50 flex flex-col gap-sm items-end pointer-events-none">
+<div class="bg-surface-container-lowest border border-outline-variant p-md rounded-xl shadow-xl pointer-events-auto flex items-center gap-md">
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-surface bg-primary-fixed flex items-center justify-center text-[10px] font-bold">JD</div>
+<div class="w-8 h-8 rounded-full border-2 border-surface bg-secondary-fixed flex items-center justify-center text-[10px] font-bold">AM</div>
+<div class="w-8 h-8 rounded-full border-2 border-surface bg-tertiary-fixed flex items-center justify-center text-[10px] font-bold">RK</div>
+</div>
+<div class="h-8 w-[1px] bg-outline-variant mx-xs"></div>
+<div class="flex flex-col">
+<span class="text-[10px] text-outline font-bold uppercase tracking-wider">Agents Online</span>
+<span class="text-body-sm font-bold text-emerald-600 flex items-center gap-xs">
+<span class="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse"></span>
+                    Live Assistance
+                </span>
+</div>
+</div>
+</div>
+<!-- Micro-interaction Script -->
+<script>
+        document.querySelectorAll('.group').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.classList.add('shadow-2xl', '-translate-y-1');
+            });
+            card.addEventListener('mouseleave', () => {
+                card.classList.remove('shadow-2xl', '-translate-y-1');
+            });
+        });
+
+        // Simple tab switching visual
+        const navItems = document.querySelectorAll('aside nav > div');
+        navItems.forEach(item => {
+            item.addEventListener('click', () => {
+                navItems.forEach(i => {
+                    i.classList.remove('bg-secondary-container', 'dark:bg-on-secondary-fixed-variant', 'text-on-secondary-container', 'dark:text-on-secondary', 'font-semibold');
+                    i.classList.add('text-on-surface-variant', 'dark:text-on-primary-container');
+                });
+                item.classList.add('bg-secondary-container', 'dark:bg-on-secondary-fixed-variant', 'text-on-secondary-container', 'dark:text-on-secondary', 'font-semibold');
+                item.classList.remove('text-on-surface-variant', 'dark:text-on-primary-container');
+            });
+        });
+    </script>
+</body></html>

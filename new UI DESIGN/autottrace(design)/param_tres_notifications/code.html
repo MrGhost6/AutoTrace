@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Chef Commercial Hub - Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary": "#515f74",
+                    "primary-fixed-dim": "#bec6e0",
+                    "surface-tint": "#565e74",
+                    "on-secondary-container": "#57657b",
+                    "tertiary-fixed-dim": "#4edea3",
+                    "surface-container-high": "#eae7e9",
+                    "tertiary-container": "#002113",
+                    "on-primary-fixed": "#131b2e",
+                    "primary-container": "#131b2e",
+                    "tertiary": "#000000",
+                    "tertiary-fixed": "#6ffbbe",
+                    "error": "#ba1a1a",
+                    "surface-dim": "#dcd9db",
+                    "surface-container": "#f0edef",
+                    "on-error": "#ffffff",
+                    "surface-bright": "#fcf8fa",
+                    "on-tertiary-fixed": "#002113",
+                    "primary": "#000000",
+                    "on-surface": "#1b1b1d",
+                    "on-tertiary-fixed-variant": "#005236",
+                    "on-secondary-fixed": "#0d1c2f",
+                    "on-secondary": "#ffffff",
+                    "outline-variant": "#c6c6cd",
+                    "on-tertiary-container": "#009668",
+                    "background": "#fcf8fa",
+                    "outline": "#76777d",
+                    "primary-fixed": "#dae2fd",
+                    "inverse-primary": "#bec6e0",
+                    "on-primary-container": "#7c839b",
+                    "on-surface-variant": "#45464d",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed-variant": "#3a485c",
+                    "secondary-fixed": "#d5e3fd",
+                    "on-error-container": "#93000a",
+                    "surface-variant": "#e4e2e4",
+                    "surface": "#fcf8fa",
+                    "secondary-fixed-dim": "#b9c7e0",
+                    "surface-container-low": "#f6f3f5",
+                    "inverse-surface": "#303032",
+                    "error-container": "#ffdad6",
+                    "surface-container-highest": "#e4e2e4",
+                    "inverse-on-surface": "#f3f0f2",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "secondary-container": "#d5e3fd",
+                    "on-background": "#1b1b1d"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "md": "16px",
+                    "base": "4px",
+                    "sm": "8px",
+                    "xl": "32px",
+                    "xs": "4px",
+                    "container-max": "1440px",
+                    "gutter": "16px",
+                    "lg": "24px"
+            },
+            "fontFamily": {
+                    "label-md": ["Inter"],
+                    "data-mono": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "headline-sm": ["Inter"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "data-mono": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                    "display-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen">
+<!-- SideNavBar (Authority: JSON Component) -->
+<aside class="fixed left-0 h-full w-[240px] bg-surface-container-low border-r border-outline-variant flex flex-col py-lg z-50">
+<div class="px-md mb-xl flex items-center gap-sm">
+<div class="w-10 h-10 bg-primary flex items-center justify-center rounded-lg">
+<span class="material-symbols-outlined text-on-primary">stress_management</span>
+</div>
+<div>
+<h1 class="font-headline-sm text-headline-sm font-black text-primary">Fleet Manager</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant opacity-70">Enterprise Logistics</p>
+</div>
+</div>
+<nav class="flex-1 px-sm space-y-1">
+<div class="flex items-center gap-sm px-md py-sm cursor-pointer hover:bg-surface-container-high transition-all text-on-surface-variant">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</div>
+<div class="flex items-center gap-sm px-md py-sm cursor-pointer hover:bg-surface-container-high transition-all text-on-surface-variant">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="font-label-md text-label-md">Catalogue</span>
+</div>
+<div class="flex items-center gap-sm px-md py-sm cursor-pointer hover:bg-surface-container-high transition-all text-on-surface-variant">
+<span class="material-symbols-outlined">directions_car</span>
+<span class="font-label-md text-label-md">Vehicle Stock</span>
+</div>
+<div class="flex items-center gap-sm px-md py-sm cursor-pointer hover:bg-surface-container-high transition-all text-on-surface-variant">
+<span class="material-symbols-outlined">event_available</span>
+<span class="font-label-md text-label-md">Reservations</span>
+</div>
+<div class="flex items-center gap-sm px-md py-sm cursor-pointer hover:bg-surface-container-high transition-all text-on-surface-variant">
+<span class="material-symbols-outlined">admin_panel_settings</span>
+<span class="font-label-md text-label-md">Supervision</span>
+</div>
+<div class="flex items-center gap-sm px-md py-sm cursor-pointer hover:bg-surface-container-high transition-all text-on-surface-variant">
+<span class="material-symbols-outlined">import_export</span>
+<span class="font-label-md text-label-md">Stock Import</span>
+</div>
+<div class="flex items-center gap-sm px-md py-sm cursor-pointer hover:bg-surface-container-high transition-all text-on-surface-variant">
+<span class="material-symbols-outlined">history</span>
+<span class="font-label-md text-label-md">Activity Log</span>
+</div>
+<div class="flex items-center gap-sm px-md py-sm cursor-pointer hover:bg-surface-container-high transition-all text-on-surface-variant">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-md text-label-md">Users</span>
+</div>
+</nav>
+<div class="px-sm pt-lg border-t border-outline-variant mt-auto space-y-1">
+<div class="flex items-center gap-sm px-md py-sm cursor-pointer hover:bg-surface-container-high transition-all text-on-surface-variant">
+<span class="material-symbols-outlined">help</span>
+<span class="font-label-md text-label-md">Help</span>
+</div>
+<div class="flex items-center gap-sm px-md py-sm cursor-pointer hover:bg-surface-container-high transition-all bg-secondary-container text-on-secondary-container font-semibold rounded-lg">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</div>
+<div class="flex items-center gap-sm px-md py-sm cursor-pointer hover:bg-surface-container-high transition-all text-on-surface-variant">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-md text-label-md">Logout</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-[240px] flex flex-col min-h-screen">
+<!-- TopNavBar (Authority: JSON Component) -->
+<header class="fixed top-0 right-0 left-[240px] z-40 bg-surface border-b border-outline-variant">
+<div class="flex justify-between items-center px-lg py-sm w-full max-w-container-max mx-auto">
+<div class="flex items-center gap-lg">
+<span class="font-headline-md text-headline-md font-bold text-primary">Settings</span>
+<nav class="hidden md:flex items-center gap-md">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Dashboard</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Stock</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">History</a>
+</nav>
+</div>
+<div class="flex items-center gap-md">
+<div class="flex items-center bg-surface-container-high px-md py-1.5 rounded-lg border border-outline-variant">
+<span class="material-symbols-outlined text-on-surface-variant text-xl">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-md text-on-surface ml-2 w-48" placeholder="Search preferences..." type="text"/>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant">settings</span>
+</button>
+<div class="w-10 h-10 rounded-full border border-outline-variant overflow-hidden cursor-pointer active:opacity-80">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a corporate logistics manager in a high-tech office environment, soft natural lighting, high contrast minimalist aesthetic, shallow depth of field with a clean blurred background of digital dashboards." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyE-w3vHl0sv--Ro0ctPsZ4-dc12rQlW-FSYKxF8Q9WVD9rfsczaZOXVGnl9LaDsJ8NsXCVC3k49b0boaPH_4cE2wl2VRDX24UGyx1yynjENOhP_1e-gJKZOAKoVHWoVa9t0IX9p3xGGn5ToRO_r4LOuQ8HdugKJmPBa_vmYWI4bsDNxD58ROmoTNZxiCr4hWFqaucpsHHS3XFdA-D5xJ_YSlkXpMe_SSSs1Fsi9z7HpyokZz3obuURF0v7o_5304x5ha8gUMgtiuv"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Canvas Content -->
+<section class="mt-20 p-lg max-w-container-max mx-auto w-full">
+<div class="grid grid-cols-12 gap-lg">
+<!-- Profile Section (Asymmetric Bento Style) -->
+<div class="col-span-12 lg:col-span-4 space-y-lg">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg shadow-sm">
+<h2 class="font-headline-sm text-headline-sm text-primary mb-md">User Profile</h2>
+<div class="flex flex-col items-center text-center mb-lg">
+<div class="relative group cursor-pointer">
+<div class="w-32 h-32 rounded-full border-4 border-surface-container-high overflow-hidden mb-md shadow-inner">
+<img class="w-full h-full object-cover transition-transform group-hover:scale-105" data-alt="A sharp, clean close-up portrait of a logistics professional, wearing a professional navy blue shirt, in a bright modern studio setting with a clean white background. High resolution, professional corporate photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWABxk6hhL0EHl_6O0Z-uy5Kt1FnJ9Hb1GTJQycl1VrZAZNQ2t9WS1HCLf1RKz1P_BioYmU9gDqNEsNQhqIdqVXNB_mcQE7CM1niUYl-8i3f3N4aVSX8Yk86p8Xa4EhVOJuclYsXZFQJ5Rrs1z76lMlPRf9WkqpsKjzlBCBsSjNCrQl_u9CG2TZOcD1gpIC1Gvp49CTT08j8Yl1k5cNHzTkrjHGyiKChzGv_w4cGddtTSasF4YxHkYOy3zdcBBQIWlxQtI7BrGrlMZ"/>
+</div>
+<div class="absolute bottom-4 right-2 w-8 h-8 bg-primary rounded-full flex items-center justify-center text-on-primary border-2 border-surface">
+<span class="material-symbols-outlined text-sm">edit</span>
+</div>
+</div>
+<p class="font-headline-sm text-headline-sm text-on-surface">Alex Thompson</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Senior Fleet Operations Manager</p>
+</div>
+<div class="space-y-md">
+<div>
+<label class="font-label-md text-label-md text-on-surface-variant block mb-1">Email Address</label>
+<input class="w-full border border-outline-variant rounded-lg px-md py-sm bg-surface-container-low font-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" type="email" value="alex.thompson@chefhub.com"/>
+</div>
+<div>
+<label class="font-label-md text-label-md text-on-surface-variant block mb-1">Employee ID</label>
+<input class="w-full border border-outline-variant rounded-lg px-md py-sm bg-surface-container-high font-data-mono text-on-surface-variant cursor-not-allowed" disabled="" type="text" value="CH-99238"/>
+</div>
+<button class="w-full mt-md py-sm bg-primary text-on-primary font-label-md rounded-lg hover:opacity-90 active:scale-[0.98] transition-all">Update Profile</button>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg shadow-sm overflow-hidden relative">
+<div class="absolute top-0 right-0 p-lg opacity-10">
+<span class="material-symbols-outlined text-8xl">verified_user</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-primary mb-sm">Security</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-md">Last password change: 12 days ago</p>
+<button class="flex items-center gap-sm text-primary font-label-md hover:underline">
+                            Change Password <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Notification Preferences (Detailed Interactive Grid) -->
+<div class="col-span-12 lg:col-span-8 space-y-lg">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg shadow-sm">
+<div class="flex justify-between items-end mb-lg border-b border-outline-variant pb-md">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-primary">Notification Settings</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Manage how and when you receive fleet updates.</p>
+</div>
+<div class="flex gap-md px-md">
+<span class="font-label-md text-label-md text-on-surface-variant w-20 text-center">In-App</span>
+<span class="font-label-md text-label-md text-on-surface-variant w-20 text-center">Email</span>
+</div>
+</div>
+<div class="space-y-sm">
+<!-- Preference Row -->
+<div class="flex items-center justify-between py-md hover:bg-surface-container-low transition-colors px-md rounded-lg group">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined">add_task</span>
+</div>
+<div>
+<p class="font-body-lg text-body-lg font-semibold text-on-surface">New Request</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Triggered when a new vehicle reservation is submitted.</p>
+</div>
+</div>
+<div class="flex gap-md items-center">
+<div class="w-20 flex justify-center">
+<input checked="" class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary cursor-pointer" type="checkbox"/>
+</div>
+<div class="w-20 flex justify-center">
+<input checked="" class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary cursor-pointer" type="checkbox"/>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between py-md hover:bg-surface-container-low transition-colors px-md rounded-lg group">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded bg-tertiary-fixed-dim flex items-center justify-center text-on-tertiary-fixed-variant">
+<span class="material-symbols-outlined">rule</span>
+</div>
+<div>
+<p class="font-body-lg text-body-lg font-semibold text-on-surface">Approval Status</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Updates on the approval or rejection of pending orders.</p>
+</div>
+</div>
+<div class="flex gap-md items-center">
+<div class="w-20 flex justify-center">
+<input checked="" class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary cursor-pointer" type="checkbox"/>
+</div>
+<div class="w-20 flex justify-center">
+<input class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary cursor-pointer" type="checkbox"/>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between py-md hover:bg-surface-container-low transition-colors px-md rounded-lg group">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded bg-error-container flex items-center justify-center text-on-error-container">
+<span class="material-symbols-outlined">warning</span>
+</div>
+<div>
+<p class="font-body-lg text-body-lg font-semibold text-on-surface">Stock Alert</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Critical notifications when vehicle inventory drops below threshold.</p>
+</div>
+</div>
+<div class="flex gap-md items-center">
+<div class="w-20 flex justify-center">
+<input checked="" class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary cursor-pointer" type="checkbox"/>
+</div>
+<div class="w-20 flex justify-center">
+<input checked="" class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary cursor-pointer" type="checkbox"/>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between py-md hover:bg-surface-container-low transition-colors px-md rounded-lg group">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded bg-primary-fixed flex items-center justify-center text-on-primary-fixed-variant">
+<span class="material-symbols-outlined">description</span>
+</div>
+<div>
+<p class="font-body-lg text-body-lg font-semibold text-on-surface">Weekly Summary</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Consolidated report of fleet performance and activity log.</p>
+</div>
+</div>
+<div class="flex gap-md items-center">
+<div class="w-20 flex justify-center">
+<input class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary cursor-pointer" type="checkbox"/>
+</div>
+<div class="w-20 flex justify-center">
+<input checked="" class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary cursor-pointer" type="checkbox"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- System Preferences -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg shadow-sm">
+<h2 class="font-headline-sm text-headline-sm text-primary mb-lg">System Preferences</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<div class="space-y-sm">
+<label class="font-label-md text-label-md text-on-surface-variant block">System Language</label>
+<select class="w-full border border-outline-variant rounded-lg px-md py-sm bg-surface font-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all">
+<option>English (United States)</option>
+<option>German (Germany)</option>
+<option>French (France)</option>
+<option>Spanish (Spain)</option>
+</select>
+</div>
+<div class="space-y-sm">
+<label class="font-label-md text-label-md text-on-surface-variant block">Time Zone</label>
+<select class="w-full border border-outline-variant rounded-lg px-md py-sm bg-surface font-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all">
+<option>(GMT-05:00) Eastern Time</option>
+<option>(GMT+00:00) London</option>
+<option>(GMT+01:00) Berlin</option>
+<option>(GMT+08:00) Singapore</option>
+</select>
+</div>
+<div class="space-y-sm">
+<label class="font-label-md text-label-md text-on-surface-variant block">Date Format</label>
+<select class="w-full border border-outline-variant rounded-lg px-md py-sm bg-surface font-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all">
+<option>DD / MM / YYYY</option>
+<option>MM / DD / YYYY</option>
+<option>YYYY / MM / DD</option>
+</select>
+</div>
+<div class="space-y-sm">
+<label class="font-label-md text-label-md text-on-surface-variant block">Units of Measurement</label>
+<div class="flex gap-md items-center py-2">
+<label class="flex items-center gap-sm cursor-pointer">
+<input checked="" class="w-4 h-4 border-outline-variant text-primary focus:ring-primary" name="units" type="radio"/>
+<span class="font-body-md text-body-md">Metric (km/L)</span>
+</label>
+<label class="flex items-center gap-sm cursor-pointer">
+<input class="w-4 h-4 border-outline-variant text-primary focus:ring-primary" name="units" type="radio"/>
+<span class="font-body-md text-body-md">Imperial (mi/g)</span>
+</label>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Footer -->
+<div class="mt-lg sticky bottom-lg flex justify-end gap-md p-md bg-surface border border-outline-variant rounded-xl shadow-lg z-30">
+<button class="px-xl py-sm border border-outline-variant text-on-surface-variant font-label-md rounded-lg hover:bg-surface-container-high transition-all">
+                    Reset to Default
+                </button>
+<button class="px-xl py-sm bg-primary text-on-primary font-label-md rounded-lg hover:opacity-90 shadow-sm active:scale-95 transition-all">
+                    Save Changes
+                </button>
+</div>
+</section>
+</main>
+<!-- Micro-interaction Scripts -->
+<script>
+        // Tab highlight simulation
+        const navItems = document.querySelectorAll('nav .cursor-pointer');
+        navItems.forEach(item => {
+            item.addEventListener('click', () => {
+                navItems.forEach(i => i.classList.remove('bg-secondary-container', 'text-on-secondary-container', 'font-semibold', 'rounded-lg'));
+                item.classList.add('bg-secondary-container', 'text-on-secondary-container', 'font-semibold', 'rounded-lg');
+            });
+        });
+
+        // Simple save feedback
+        const saveBtn = document.querySelector('button.bg-primary:last-child');
+        saveBtn.addEventListener('click', () => {
+            const originalText = saveBtn.innerText;
+            saveBtn.innerText = 'Settings Saved';
+            saveBtn.classList.add('bg-on-tertiary-container');
+            setTimeout(() => {
+                saveBtn.innerText = originalText;
+                saveBtn.classList.remove('bg-on-tertiary-container');
+            }, 2000);
+        });
+    </script>
+</body></html>

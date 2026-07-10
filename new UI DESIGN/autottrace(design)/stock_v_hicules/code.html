@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Vehicle Stock Management | Fleet Manager</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Config Verbatim -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary": "#515f74",
+                    "primary-fixed-dim": "#bec6e0",
+                    "surface-tint": "#565e74",
+                    "on-secondary-container": "#57657b",
+                    "tertiary-fixed-dim": "#4edea3",
+                    "surface-container-high": "#eae7e9",
+                    "tertiary-container": "#002113",
+                    "on-primary-fixed": "#131b2e",
+                    "primary-container": "#131b2e",
+                    "tertiary": "#000000",
+                    "tertiary-fixed": "#6ffbbe",
+                    "error": "#ba1a1a",
+                    "surface-dim": "#dcd9db",
+                    "surface-container": "#f0edef",
+                    "on-error": "#ffffff",
+                    "surface-bright": "#fcf8fa",
+                    "on-tertiary-fixed": "#002113",
+                    "primary": "#000000",
+                    "on-surface": "#1b1b1d",
+                    "on-tertiary-fixed-variant": "#005236",
+                    "on-secondary-fixed": "#0d1c2f",
+                    "on-secondary": "#ffffff",
+                    "outline-variant": "#c6c6cd",
+                    "on-tertiary-container": "#009668",
+                    "background": "#fcf8fa",
+                    "outline": "#76777d",
+                    "primary-fixed": "#dae2fd",
+                    "inverse-primary": "#bec6e0",
+                    "on-primary-container": "#7c839b",
+                    "on-surface-variant": "#45464d",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed-variant": "#3a485c",
+                    "secondary-fixed": "#d5e3fd",
+                    "on-error-container": "#93000a",
+                    "surface-variant": "#e4e2e4",
+                    "surface": "#fcf8fa",
+                    "secondary-fixed-dim": "#b9c7e0",
+                    "surface-container-low": "#f6f3f5",
+                    "inverse-surface": "#303032",
+                    "error-container": "#ffdad6",
+                    "surface-container-highest": "#e4e2e4",
+                    "inverse-on-surface": "#f3f0f2",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "secondary-container": "#d5e3fd",
+                    "on-background": "#1b1b1d"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "md": "16px",
+                    "base": "4px",
+                    "sm": "8px",
+                    "xl": "32px",
+                    "xs": "4px",
+                    "container-max": "1440px",
+                    "gutter": "16px",
+                    "lg": "24px"
+            },
+            "fontFamily": {
+                    "label-md": ["Inter"],
+                    "data-mono": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "headline-sm": ["Inter"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "data-mono": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                    "display-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #F8FAFC; color: #1b1b1d; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .table-container { scrollbar-width: thin; scrollbar-color: #e2e8f0 transparent; }
+        .table-container::-webkit-scrollbar { height: 6px; }
+        .table-container::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 3px; }
+        .active-tab { position: relative; }
+        .active-tab::after { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: #000; border-radius: 0 2px 2px 0; }
+    </style>
+</head>
+<body class="bg-background overflow-hidden">
+<!-- TopNavBar Implementation -->
+<header class="fixed top-0 w-full z-50 bg-surface border-b border-outline-variant">
+<div class="flex justify-between items-center px-lg py-sm w-full max-w-container-max mx-auto">
+<div class="flex items-center gap-xl">
+<span class="font-headline-md text-headline-md font-bold text-primary">Chef Commercial Hub</span>
+<nav class="hidden md:flex gap-lg items-center">
+<a class="font-body-md text-body-md text-on-surface-variant hover:bg-surface-container-high transition-colors px-sm py-xs" href="#">Dashboard</a>
+<a class="font-body-md text-body-md text-primary border-b-2 border-primary font-bold pb-1" href="#">Stock</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:bg-surface-container-high transition-colors px-sm py-xs" href="#">History</a>
+</nav>
+</div>
+<div class="flex items-center gap-md">
+<div class="relative group">
+<span class="material-symbols-outlined text-primary cursor-pointer active:opacity-80 p-xs rounded-full hover:bg-surface-container-high transition-colors">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-error rounded-full"></span>
+</div>
+<span class="material-symbols-outlined text-primary cursor-pointer active:opacity-80 p-xs rounded-full hover:bg-surface-container-high transition-colors">settings</span>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a corporate vehicle fleet manager, wearing a crisp white shirt and a modern black blazer. The lighting is clean and high-key, set against a blurred background of a minimalist high-tech operations center. The aesthetic is sharp, trustworthy, and aligned with a corporate light-mode theme." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDg8_fdfzwfdC_bbI5zjDScUSRkbj0IKJMOw3wmbcu42IsFKJXQkEhRqee-HRLeYfCA5aAJaFu5p8JYQbSIxunhgGh6OJ3h-X6FMEJR_XTIeA0lfUTz6UTNc-g_iWWk4wZ4-qrMnx_gnuyec0Vmpw_FD7kVH_QMnXHoeDy2ojlYz5AD0TeCO1vwPU3yY8DyfDwF464-cBfQAyV1wP0y_GeUMyjtXqkU-qrgqWzqZoKHpnw7YEZ33uw7PTgiFO2hiXMmiiipTV7N1pcn"/>
+</div>
+</div>
+</div>
+</header>
+<div class="flex h-screen pt-[64px]">
+<!-- SideNavBar Implementation -->
+<aside class="hidden md:flex flex-col h-full w-[240px] bg-surface-container-low border-r border-outline-variant py-lg shrink-0 overflow-y-auto">
+<div class="px-md mb-xl">
+<div class="flex items-center gap-sm mb-base">
+<div class="w-10 h-10 bg-primary flex items-center justify-center rounded-lg">
+<span class="material-symbols-outlined text-on-primary">local_shipping</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm font-black text-primary leading-tight">Fleet Manager</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Enterprise Logistics</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 px-sm space-y-xs">
+<div class="flex items-center gap-sm px-md py-sm cursor-pointer text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</div>
+<div class="flex items-center gap-sm px-md py-sm cursor-pointer text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="font-label-md text-label-md">Catalogue</span>
+</div>
+<!-- Active Tab: Vehicle Stock -->
+<div class="flex items-center gap-sm px-md py-sm cursor-pointer bg-secondary-container text-on-secondary-container font-semibold rounded-lg">
+<span class="material-symbols-outlined">directions_car</span>
+<span class="font-label-md text-label-md">Vehicle Stock</span>
+</div>
+<div class="flex items-center gap-sm px-md py-sm cursor-pointer text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg">
+<span class="material-symbols-outlined">event_available</span>
+<span class="font-label-md text-label-md">Reservations</span>
+</div>
+<div class="flex items-center gap-sm px-md py-sm cursor-pointer text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg">
+<span class="material-symbols-outlined">admin_panel_settings</span>
+<span class="font-label-md text-label-md">Supervision</span>
+</div>
+<div class="flex items-center gap-sm px-md py-sm cursor-pointer text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg">
+<span class="material-symbols-outlined">import_export</span>
+<span class="font-label-md text-label-md">Stock Import</span>
+</div>
+<div class="flex items-center gap-sm px-md py-sm cursor-pointer text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg">
+<span class="material-symbols-outlined">history</span>
+<span class="font-label-md text-label-md">Activity Log</span>
+</div>
+<div class="flex items-center gap-sm px-md py-sm cursor-pointer text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-md text-label-md">Users</span>
+</div>
+</nav>
+<div class="px-md mt-xl mb-md">
+<button class="w-full py-sm bg-primary text-on-primary font-label-md text-label-md rounded-lg hover:opacity-90 transition-opacity flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                    New Reservation
+                </button>
+</div>
+<div class="mt-auto px-sm border-t border-outline-variant pt-md">
+<div class="flex items-center gap-sm px-md py-sm cursor-pointer text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg">
+<span class="material-symbols-outlined">help</span>
+<span class="font-label-md text-label-md">Help</span>
+</div>
+<div class="flex items-center gap-sm px-md py-sm cursor-pointer text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-md text-label-md">Logout</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col overflow-hidden">
+<!-- Filter Bar -->
+<div class="bg-surface p-lg border-b border-outline-variant shadow-sm z-10">
+<div class="max-w-[1200px] mx-auto space-y-md">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-md">
+<div>
+<h1 class="font-headline-md text-headline-md text-primary font-bold">Vehicle Stock Management</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Manage and monitor your enterprise fleet inventory in real-time.</p>
+</div>
+<div class="flex items-center gap-sm">
+<div class="relative flex-1 md:w-64">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full pl-xl pr-md py-sm bg-surface-container-low border border-outline-variant focus:border-primary focus:ring-0 text-body-sm rounded-lg transition-all outline-none" placeholder="Search by VIN or ID..." type="text"/>
+</div>
+<button class="p-sm border border-outline-variant rounded-lg hover:bg-surface-container-high transition-colors flex items-center gap-xs">
+<span class="material-symbols-outlined text-[20px]">filter_list</span>
+<span class="font-label-md text-label-md">Filters</span>
+</button>
+</div>
+</div>
+<div class="flex flex-wrap gap-sm pt-base">
+<div class="flex items-center gap-xs px-sm py-xs bg-surface-container-lowest border border-outline-variant rounded-lg">
+<span class="font-label-md text-label-md text-on-surface-variant">Brand:</span>
+<select class="bg-transparent border-none text-body-sm font-semibold p-0 focus:ring-0 cursor-pointer">
+<option>All Brands</option>
+<option>Tesla</option>
+<option>Ford</option>
+<option>Mercedes-Benz</option>
+</select>
+</div>
+<div class="flex items-center gap-xs px-sm py-xs bg-surface-container-lowest border border-outline-variant rounded-lg">
+<span class="font-label-md text-label-md text-on-surface-variant">Status:</span>
+<select class="bg-transparent border-none text-body-sm font-semibold p-0 focus:ring-0 cursor-pointer">
+<option>All Status</option>
+<option>Available</option>
+<option>Reserved</option>
+<option>Maintenance</option>
+</select>
+</div>
+<button class="text-body-sm text-primary font-medium underline underline-offset-4 px-sm">Clear All</button>
+</div>
+</div>
+</div>
+<!-- Table Section -->
+<div class="flex-1 overflow-auto table-container bg-surface-container-lowest">
+<div class="max-w-[1200px] mx-auto p-lg">
+<div class="bg-surface border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="px-md py-sm font-label-md text-label-md text-on-surface-variant">Vehicle ID</th>
+<th class="px-md py-sm font-label-md text-label-md text-on-surface-variant">Model</th>
+<th class="px-md py-sm font-label-md text-label-md text-on-surface-variant">Year</th>
+<th class="px-md py-sm font-label-md text-label-md text-on-surface-variant">VIN</th>
+<th class="px-md py-sm font-label-md text-label-md text-on-surface-variant">Status</th>
+<th class="px-md py-sm font-label-md text-label-md text-on-surface-variant">Location</th>
+<th class="px-md py-sm font-label-md text-label-md text-on-surface-variant text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<!-- Row 1: Available -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-md py-md font-data-mono text-data-mono text-primary">#VEH-8821</td>
+<td class="px-md py-md">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-7 rounded bg-surface-container-high overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="A professional studio photo of a sleek 2024 electric sedan in metallic silver. High-contrast lighting highlights the aerodynamic curves of the car. The shot is minimalist and clean, set against a neutral grey studio background, conveying modern luxury and fleet-ready precision." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA93p22D2GJnyIjMxZNmUBBs0LMtQPq_SrbuMcacReeGeBkHF5Lv-y8A--KQMmvISj9buGDCZQbIDD7H0wEfMwFAKk3B_0LRXVpuWzEy_NuI5tmIwaBSVjfO0OXmvuzCLN4pLWqGsntBi5Xg6yj_YxJgoKIY5NIsQldIlpLNev0brkrQ_6m8m80Px4SArvp9kpoVtgFfXfLjFJ6Zj-1k420RpP-PgP0IXV6SEDu2ssxrtB6XA-3ZwvWaQSgSgp9RuOkCiWDo72DChou"/>
+</div>
+<div>
+<div class="font-label-md text-label-md text-primary">Tesla Model 3</div>
+<div class="text-[11px] text-on-surface-variant uppercase tracking-wider">Performance Dual Motor</div>
+</div>
+</div>
+</td>
+<td class="px-md py-md font-body-md text-body-md text-on-surface">2024</td>
+<td class="px-md py-md font-data-mono text-data-mono text-on-surface-variant">5YJ3E1EAXP...</td>
+<td class="px-md py-md">
+<span class="inline-flex items-center px-sm py-xs rounded-full text-[11px] font-bold bg-[#00A36C]/10 text-[#006644] border border-[#00A36C]/20">
+<span class="w-1.5 h-1.5 rounded-full bg-[#00A36C] mr-1.5"></span>
+                                            Available
+                                        </span>
+</td>
+<td class="px-md py-md font-body-sm text-body-sm text-on-surface">Berlin-Schönefeld Hub</td>
+<td class="px-md py-md text-right">
+<div class="flex items-center justify-end gap-xs opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-xs hover:bg-primary hover:text-on-primary rounded transition-all text-primary border border-outline-variant" title="View Details">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+<button class="p-xs hover:bg-primary hover:text-on-primary rounded transition-all text-primary border border-outline-variant" title="Create Reservation">
+<span class="material-symbols-outlined text-[18px]">calendar_add_on</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2: Reserved -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-md py-md font-data-mono text-data-mono text-primary">#VEH-1244</td>
+<td class="px-md py-md">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-7 rounded bg-surface-container-high overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="A clean, industrial photography of a dark blue Ford F-150 Lightning electric truck. Shot in a bright, modern logistics bay with white floors and soft overhead lighting. The visual style is focused on utility and modern fleet management aesthetics." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVkLyV4aDMJQ5-6U1t88dSfaxJIg2x94yEwZoDqwRX7HC9YKwjBftOX6m0wOWDuNOUQPwwMboRC0sBIUjVmIjoiED4iKjNqGIXgrhKBBLKuWB-Smvb2677nhbpp0XK8QoNyUaq28BkikOay6uj6o4U4UyNfuf7EMfLah68tldS0n8QpGr-ESEdHxQwcolE1UgSqDDwJ9wxqUBLd9iz0wTeErxXpTsPP57i8NC0GKt7YDFnB5Xs5ElCpCCwnfc9ULwJ5d2dDd7ZUCID"/>
+</div>
+<div>
+<div class="font-label-md text-label-md text-primary">Ford F-150 Lightning</div>
+<div class="text-[11px] text-on-surface-variant uppercase tracking-wider">Lariat Extended Range</div>
+</div>
+</div>
+</td>
+<td class="px-md py-md font-body-md text-body-md text-on-surface">2023</td>
+<td class="px-md py-md font-data-mono text-data-mono text-on-surface-variant">1FTVW1EL7P...</td>
+<td class="px-md py-md">
+<span class="inline-flex items-center px-sm py-xs rounded-full text-[11px] font-bold bg-[#FFBF00]/10 text-[#856404] border border-[#FFBF00]/20">
+<span class="w-1.5 h-1.5 rounded-full bg-[#FFBF00] mr-1.5"></span>
+                                            Reserved
+                                        </span>
+</td>
+<td class="px-md py-md font-body-sm text-body-sm text-on-surface">Hamburg Port Terminal</td>
+<td class="px-md py-md text-right">
+<div class="flex items-center justify-end gap-xs opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-xs hover:bg-primary hover:text-on-primary rounded transition-all text-primary border border-outline-variant">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+<button class="p-xs hover:bg-primary hover:text-on-primary rounded transition-all text-primary border border-outline-variant">
+<span class="material-symbols-outlined text-[18px]">calendar_add_on</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3: Maintenance -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-md py-md font-data-mono text-data-mono text-primary">#VEH-5091</td>
+<td class="px-md py-md">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-7 rounded bg-surface-container-high overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="A professional front-quarter view of a dark grey Mercedes-Benz EQE sedan. The lighting is soft and cinematic, highlighting the vehicle's futuristic contours. The setting is a minimalist, white-walled showroom with a polished concrete floor, evoking a premium corporate fleet atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwgsBcRzfyK9tn2ovTFimbzdFiDwxjO3fOYB4IpIlYhw3IsWNZYgf48PjxXfYhI85kacpTG7-Tymx2Ioj01CNYY-NUquDlPFPTJsYZD9nIH4W2pdBjPmlC6oAwLAuv2RzGMF2JQvBT8GFV7fQLnj_3QdBtOH0XbVLfx60mHexpO4ckbpkxYmN-Ibgu443djw8kpxEYpU7q565FIWTQvdMNrTwu24AU4N3VNUDTU81iYowfLVRgRSqggQxnKRnnJ12Kv8CsY-6I6OCa"/>
+</div>
+<div>
+<div class="font-label-md text-label-md text-primary">Mercedes-Benz EQE</div>
+<div class="text-[11px] text-on-surface-variant uppercase tracking-wider">EQE 350+ Exclusive</div>
+</div>
+</div>
+</td>
+<td class="px-md py-md font-body-md text-body-md text-on-surface">2024</td>
+<td class="px-md py-md font-data-mono text-data-mono text-on-surface-variant">W1KGG3EB0R...</td>
+<td class="px-md py-md">
+<span class="inline-flex items-center px-sm py-xs rounded-full text-[11px] font-bold bg-error-container text-on-error-container border border-error/20">
+<span class="w-1.5 h-1.5 rounded-full bg-error mr-1.5"></span>
+                                            Maintenance
+                                        </span>
+</td>
+<td class="px-md py-md font-body-sm text-body-sm text-on-surface">Munich Service Center</td>
+<td class="px-md py-md text-right">
+<div class="flex items-center justify-end gap-xs opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-xs hover:bg-primary hover:text-on-primary rounded transition-all text-primary border border-outline-variant">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+<button class="p-xs hover:bg-primary hover:text-on-primary rounded transition-all text-primary border border-outline-variant">
+<span class="material-symbols-outlined text-[18px]">calendar_add_on</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4: Available -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-md py-md font-data-mono text-data-mono text-primary">#VEH-3392</td>
+<td class="px-md py-md">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-7 rounded bg-surface-container-high overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="A profile view of a white Tesla Model Y electric crossover. The car is parked in a clean, modern parking garage with LED tube lighting and reflective surfaces. The image is bright and crisp, showcasing the vehicle in a high-tech corporate environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRbgWprzD5SK0sTLn4tdcd0I7xACycRRIR9IZ3nZ4t2dOEpYN5NW-NzDXHSpQ5YAZpv4pQwwJrYYEmTro5QcRRlhOr2GGUEHF30R6Trw3CV4GGbMts9ridZP3GMwTpcIvzG3oq7h7W7ONgsSa_HV0YNFMwvAaFlwMZUjPIWSe2TB4Wz8GiMC9yopZADn9Vt-gMOhoajlMgI5TBHCAmc8DZ0UIHU0bbP3WVdzplApKneujxYAa1hyIoG2OKr7VJvLnNktjB_v3oEIPG"/>
+</div>
+<div>
+<div class="font-label-md text-label-md text-primary">Tesla Model Y</div>
+<div class="text-[11px] text-on-surface-variant uppercase tracking-wider">Long Range AWD</div>
+</div>
+</div>
+</td>
+<td class="px-md py-md font-body-md text-body-md text-on-surface">2023</td>
+<td class="px-md py-md font-data-mono text-data-mono text-on-surface-variant">5YJYGDEE8P...</td>
+<td class="px-md py-md">
+<span class="inline-flex items-center px-sm py-xs rounded-full text-[11px] font-bold bg-[#00A36C]/10 text-[#006644] border border-[#00A36C]/20">
+<span class="w-1.5 h-1.5 rounded-full bg-[#00A36C] mr-1.5"></span>
+                                            Available
+                                        </span>
+</td>
+<td class="px-md py-md font-body-sm text-body-sm text-on-surface">Frankfurt Logistics Hub</td>
+<td class="px-md py-md text-right">
+<div class="flex items-center justify-end gap-xs opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-xs hover:bg-primary hover:text-on-primary rounded transition-all text-primary border border-outline-variant">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+<button class="p-xs hover:bg-primary hover:text-on-primary rounded transition-all text-primary border border-outline-variant">
+<span class="material-symbols-outlined text-[18px]">calendar_add_on</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 5: Reserved -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-md py-md font-data-mono text-data-mono text-primary">#VEH-0012</td>
+<td class="px-md py-md">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-7 rounded bg-surface-container-high overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="A three-quarter view of a metallic black Audi e-tron GT. The car is showcased on a minimalist pedestal in a high-end corporate showroom. The lighting is focused and dramatic, highlighting the sleek design against a dark grey background. Professional and premium aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA77GnPqJ4N_rEKSwNbl-4MSo8-eyr8BQ0kTNtB4WaiVCABnE4wnoYfKE1rAWAEZH1HiCZ9W-lC9WWlEKFn8SUwgFzPutjDW4KvD4gDrEKdwDuD9WurcKoGhgBgkNm-iOIDrczu1eL41Py0p5Mt4Mwl50DtBueCVGh_w-d4L5frCwCRjopEJg4zlKIat4ZNKNRwHxghT6nCZ8NDBEGSx9egTepGdSyECTvAqCK6-r3z_vifRlIqlAUFW-vT2ZsqQKOaaydmfV87PL8M"/>
+</div>
+<div>
+<div class="font-label-md text-label-md text-primary">Audi e-tron GT</div>
+<div class="text-[11px] text-on-surface-variant uppercase tracking-wider">RS quattro</div>
+</div>
+</div>
+</td>
+<td class="px-md py-md font-body-md text-body-md text-on-surface">2024</td>
+<td class="px-md py-md font-data-mono text-data-mono text-on-surface-variant">WA1VGEFB2R...</td>
+<td class="px-md py-md">
+<span class="inline-flex items-center px-sm py-xs rounded-full text-[11px] font-bold bg-[#FFBF00]/10 text-[#856404] border border-[#FFBF00]/20">
+<span class="w-1.5 h-1.5 rounded-full bg-[#FFBF00] mr-1.5"></span>
+                                            Reserved
+                                        </span>
+</td>
+<td class="px-md py-md font-body-sm text-body-sm text-on-surface">Dusseldorf Executive Yard</td>
+<td class="px-md py-md text-right">
+<div class="flex items-center justify-end gap-xs opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-xs hover:bg-primary hover:text-on-primary rounded transition-all text-primary border border-outline-variant">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+<button class="p-xs hover:bg-primary hover:text-on-primary rounded transition-all text-primary border border-outline-variant">
+<span class="material-symbols-outlined text-[18px]">calendar_add_on</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="mt-md flex items-center justify-between">
+<p class="font-body-sm text-body-sm text-on-surface-variant">Showing 1 to 5 of 124 vehicles</p>
+<div class="flex items-center gap-xs">
+<button class="p-xs border border-outline-variant rounded hover:bg-surface-container-high transition-colors disabled:opacity-30" disabled="">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center bg-primary text-on-primary rounded font-label-md text-label-md">1</button>
+<button class="w-8 h-8 flex items-center justify-center hover:bg-surface-container-high rounded font-label-md text-label-md">2</button>
+<button class="w-8 h-8 flex items-center justify-center hover:bg-surface-container-high rounded font-label-md text-label-md">3</button>
+<span class="px-xs text-on-surface-variant">...</span>
+<button class="w-8 h-8 flex items-center justify-center hover:bg-surface-container-high rounded font-label-md text-label-md">25</button>
+<button class="p-xs border border-outline-variant rounded hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Mobile Navigation (BottomNavBar) -->
+<div class="md:hidden fixed bottom-0 left-0 w-full bg-surface border-t border-outline-variant px-md py-sm flex justify-around items-center z-50">
+<div class="flex flex-col items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px] font-bold">Home</span>
+</div>
+<div class="flex flex-col items-center gap-xs text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">directions_car</span>
+<span class="text-[10px] font-bold">Stock</span>
+</div>
+<div class="flex flex-col items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined">event_available</span>
+<span class="text-[10px] font-bold">Res.</span>
+</div>
+<div class="flex flex-col items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined">history</span>
+<span class="text-[10px] font-bold">History</span>
+</div>
+</div>
+<script>
+        // Simple interactivity for the search bar
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('ring-2', 'ring-primary/20');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('ring-2', 'ring-primary/20');
+        });
+
+        // Hover effect for table rows
+        const rows = document.querySelectorAll('tbody tr');
+        rows.forEach(row => {
+            row.addEventListener('mouseenter', () => {
+                row.classList.add('cursor-default');
+            });
+        });
+    </script>
+</body></html>

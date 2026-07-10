@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Executive Dashboard | Fleet Manager</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary": "#515f74",
+                    "primary-fixed-dim": "#bec6e0",
+                    "surface-tint": "#565e74",
+                    "on-secondary-container": "#57657b",
+                    "tertiary-fixed-dim": "#4edea3",
+                    "surface-container-high": "#eae7e9",
+                    "tertiary-container": "#002113",
+                    "on-primary-fixed": "#131b2e",
+                    "primary-container": "#131b2e",
+                    "tertiary": "#000000",
+                    "tertiary-fixed": "#6ffbbe",
+                    "error": "#ba1a1a",
+                    "surface-dim": "#dcd9db",
+                    "surface-container": "#f0edef",
+                    "on-error": "#ffffff",
+                    "surface-bright": "#fcf8fa",
+                    "on-tertiary-fixed": "#002113",
+                    "primary": "#000000",
+                    "on-surface": "#1b1b1d",
+                    "on-tertiary-fixed-variant": "#005236",
+                    "on-secondary-fixed": "#0d1c2f",
+                    "on-secondary": "#ffffff",
+                    "outline-variant": "#c6c6cd",
+                    "on-tertiary-container": "#009668",
+                    "background": "#fcf8fa",
+                    "outline": "#76777d",
+                    "primary-fixed": "#dae2fd",
+                    "inverse-primary": "#bec6e0",
+                    "on-primary-container": "#7c839b",
+                    "on-surface-variant": "#45464d",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed-variant": "#3a485c",
+                    "secondary-fixed": "#d5e3fd",
+                    "on-error-container": "#93000a",
+                    "surface-variant": "#e4e2e4",
+                    "surface": "#fcf8fa",
+                    "secondary-fixed-dim": "#b9c7e0",
+                    "surface-container-low": "#f6f3f5",
+                    "inverse-surface": "#303032",
+                    "error-container": "#ffdad6",
+                    "surface-container-highest": "#e4e2e4",
+                    "inverse-on-surface": "#f3f0f2",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "secondary-container": "#d5e3fd",
+                    "on-background": "#1b1b1d"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "md": "16px",
+                    "base": "4px",
+                    "sm": "8px",
+                    "xl": "32px",
+                    "xs": "4px",
+                    "container-max": "1440px",
+                    "gutter": "16px",
+                    "lg": "24px"
+            },
+            "fontFamily": {
+                    "label-md": ["Inter"],
+                    "data-mono": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "headline-sm": ["Inter"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "data-mono": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                    "display-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        .custom-chart-gradient {
+            background: linear-gradient(180deg, rgba(19, 27, 46, 0.05) 0%, rgba(19, 27, 46, 0) 100%);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface flex min-h-screen">
+<!-- SideNavBar (Predicted Component) -->
+<aside class="fixed left-0 h-full w-[240px] bg-surface-container-low border-r border-outline-variant flex flex-col py-lg z-50">
+<div class="px-md mb-xl flex items-center gap-sm">
+<div class="w-10 h-10 bg-primary-container flex items-center justify-center rounded-lg">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">local_shipping</span>
+</div>
+<div>
+<h1 class="font-headline-sm text-headline-sm font-black text-primary">Fleet Manager</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Enterprise Logistics</p>
+</div>
+</div>
+<nav class="flex-1 px-md space-y-1">
+<!-- Active Tab: Dashboard -->
+<div class="flex items-center gap-sm px-md py-sm cursor-pointer bg-secondary-container text-on-secondary-container font-semibold rounded-lg transition-all">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</div>
+<!-- Inactive Tabs -->
+<div class="flex items-center gap-sm px-md py-sm cursor-pointer text-on-surface-variant hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span class="font-label-md text-label-md">Catalogue</span>
+</div>
+<div class="flex items-center gap-sm px-md py-sm cursor-pointer text-on-surface-variant hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined" data-icon="directions_car">directions_car</span>
+<span class="font-label-md text-label-md">Vehicle Stock</span>
+</div>
+<div class="flex items-center gap-sm px-md py-sm cursor-pointer text-on-surface-variant hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined" data-icon="event_available">event_available</span>
+<span class="font-label-md text-label-md">Reservations</span>
+</div>
+<div class="flex items-center gap-sm px-md py-sm cursor-pointer text-on-surface-variant hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined" data-icon="admin_panel_settings">admin_panel_settings</span>
+<span class="font-label-md text-label-md">Supervision</span>
+</div>
+<div class="flex items-center gap-sm px-md py-sm cursor-pointer text-on-surface-variant hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined" data-icon="import_export">import_export</span>
+<span class="font-label-md text-label-md">Stock Import</span>
+</div>
+</nav>
+<div class="px-md mt-auto pt-lg border-t border-outline-variant space-y-1">
+<div class="flex items-center gap-sm px-md py-sm cursor-pointer text-on-surface-variant hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-label-md text-label-md">Help</span>
+</div>
+<div class="flex items-center gap-sm px-md py-sm cursor-pointer text-error hover:bg-error-container transition-all">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-label-md text-label-md">Logout</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 ml-[240px] flex flex-col">
+<!-- TopNavBar (Predicted Component) -->
+<header class="fixed top-0 right-0 left-[240px] bg-surface z-40 border-b border-outline-variant">
+<div class="flex justify-between items-center px-lg py-sm w-full max-w-container-max mx-auto">
+<div class="flex items-center gap-lg">
+<h2 class="font-headline-md text-headline-md font-bold text-primary">Chef Commercial Hub</h2>
+<nav class="hidden md:flex gap-md">
+<a class="font-body-md text-body-md text-primary font-bold border-b-2 border-primary pb-1" href="#">Dashboard</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Stock</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">History</a>
+</nav>
+</div>
+<div class="flex items-center gap-md">
+<div class="relative group">
+<div class="flex items-center bg-surface-container px-md py-1.5 rounded-full border border-outline-variant">
+<span class="material-symbols-outlined text-outline text-[20px]" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-sm font-body-sm placeholder:text-outline-variant w-48 lg:w-64" placeholder="Search VIN, Model..." type="text"/>
+</div>
+</div>
+<button class="w-10 h-10 flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high rounded-full transition-all">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high rounded-full transition-all">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional business headshot of a middle-aged male logistics manager wearing a crisp white shirt and a navy blazer, captured in a brightly lit, modern minimalist office setting with soft-focus glass partitions in the background. The aesthetic is clean and corporate, featuring high-contrast lighting and a polished, efficient professional atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAok-u_ctmD7HKlTLsvrSV-KDAC1p5oQDqxweEOTVVH-RO3nrHSNU-ayjmPiOFpFOlKFXdoNnB5UDFo81fmrUqgyzObjjgIwRGlNxBS4-I49MwGFMPsMyPW6dc9ZiXH8pEe3cCKdPlxDtXnpLYC4yZMWtEv51gHrw49Ws2akIooPmTTNTwGOUs4uZ1TsZXpc80w5qYIPqpOklY0qEDN6gWrE5luuihlROprzkWKt0bxMg5YlgxCP7d9fHdalSxnSdsQe0pO1pmYiLXb"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Dashboard Canvas -->
+<div class="pt-[72px] px-lg pb-xl w-full max-w-container-max mx-auto space-y-lg">
+<!-- Summary Bar (Key Metrics) -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-md mt-lg">
+<div class="bg-surface border border-outline-variant p-md flex items-center gap-md rounded-lg">
+<div class="w-12 h-12 bg-secondary-container flex items-center justify-center rounded-lg">
+<span class="material-symbols-outlined text-on-secondary-container" data-icon="inventory_2">inventory_2</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Total Stock</p>
+<h3 class="font-headline-sm text-headline-sm font-bold">1,284</h3>
+</div>
+</div>
+<div class="bg-surface border border-outline-variant p-md flex items-center gap-md rounded-lg">
+<div class="w-12 h-12 bg-tertiary-fixed flex items-center justify-center rounded-lg">
+<span class="material-symbols-outlined text-on-tertiary-fixed-variant" data-icon="check_circle">check_circle</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Available Today</p>
+<h3 class="font-headline-sm text-headline-sm font-bold">842</h3>
+</div>
+</div>
+<div class="bg-surface border border-outline-variant p-md flex items-center gap-md rounded-lg">
+<div class="w-12 h-12 bg-secondary-fixed flex items-center justify-center rounded-lg">
+<span class="material-symbols-outlined text-on-secondary-fixed-variant" data-icon="pending_actions">pending_actions</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Pending Reservations</p>
+<h3 class="font-headline-sm text-headline-sm font-bold">56</h3>
+</div>
+</div>
+<div class="bg-surface border border-outline-variant p-md flex items-center gap-md rounded-lg">
+<div class="w-12 h-12 bg-error-container flex items-center justify-center rounded-lg">
+<span class="material-symbols-outlined text-on-error-container" data-icon="priority_high">priority_high</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Approvals Needed</p>
+<h3 class="font-headline-sm text-headline-sm font-bold">12</h3>
+</div>
+</div>
+</section>
+<!-- Main Layout Grid -->
+<div class="grid grid-cols-12 gap-lg">
+<!-- Center Column: Distribution & Quick Actions -->
+<div class="col-span-12 lg:col-span-8 space-y-lg">
+<!-- Quick Actions -->
+<div class="bg-surface border border-outline-variant p-lg rounded-lg">
+<h4 class="font-headline-sm text-headline-sm font-bold mb-md">Operational Actions</h4>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+<button class="flex items-center justify-between p-md border border-outline-variant hover:border-primary hover:bg-surface-container-low transition-all rounded-lg group">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-primary" data-icon="add_circle">add_circle</span>
+<div class="text-left">
+<p class="font-label-md text-label-md font-bold">New Reservation</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Create client booking</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-all" data-icon="arrow_forward">arrow_forward</span>
+</button>
+<button class="flex items-center justify-between p-md border border-outline-variant hover:border-primary hover:bg-surface-container-low transition-all rounded-lg group">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-primary" data-icon="upload_file">upload_file</span>
+<div class="text-left">
+<p class="font-label-md text-label-md font-bold">Import Stock</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Upload CSV or API Sync</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-all" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Stock Distribution Visual -->
+<div class="bg-surface border border-outline-variant p-lg rounded-lg">
+<div class="flex justify-between items-center mb-xl">
+<h4 class="font-headline-sm text-headline-sm font-bold">Stock Distribution</h4>
+<select class="bg-transparent border-none text-label-md font-label-md text-on-surface-variant focus:ring-0 cursor-pointer">
+<option>Current Month</option>
+<option>Last Quarter</option>
+</select>
+</div>
+<div class="flex items-end gap-base h-48 mb-lg border-b border-outline-variant">
+<!-- Visual Indicator Bars -->
+<div class="flex-1 bg-primary h-[85%] rounded-t relative group cursor-pointer">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-label-md px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">450</div>
+</div>
+<div class="flex-1 bg-secondary h-[60%] rounded-t relative group cursor-pointer">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-label-md px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">320</div>
+</div>
+<div class="flex-1 bg-on-primary-container h-[40%] rounded-t relative group cursor-pointer">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-label-md px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">210</div>
+</div>
+<div class="flex-1 bg-outline-variant h-[75%] rounded-t relative group cursor-pointer">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-label-md px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">380</div>
+</div>
+<div class="flex-1 bg-primary-fixed-dim h-[55%] rounded-t relative group cursor-pointer">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-label-md px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">290</div>
+</div>
+<div class="flex-1 bg-on-secondary-fixed-variant h-[95%] rounded-t relative group cursor-pointer">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-label-md px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">510</div>
+</div>
+</div>
+<div class="grid grid-cols-6 gap-xs text-center">
+<span class="font-label-md text-[10px] uppercase tracking-wider text-on-surface-variant">Sedans</span>
+<span class="font-label-md text-[10px] uppercase tracking-wider text-on-surface-variant">SUVs</span>
+<span class="font-label-md text-[10px] uppercase tracking-wider text-on-surface-variant">Trucks</span>
+<span class="font-label-md text-[10px] uppercase tracking-wider text-on-surface-variant">EVs</span>
+<span class="font-label-md text-[10px] uppercase tracking-wider text-on-surface-variant">Luxury</span>
+<span class="font-label-md text-[10px] uppercase tracking-wider text-on-surface-variant">Van</span>
+</div>
+</div>
+<!-- Logistics Timeline placeholder -->
+<div class="bg-surface border border-outline-variant p-lg rounded-lg">
+<h4 class="font-headline-sm text-headline-sm font-bold mb-md">System Health</h4>
+<div class="space-y-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-md">
+<div class="w-2 h-2 rounded-full bg-tertiary-fixed-dim animate-pulse"></div>
+<span class="font-body-md text-body-md">Inventory API Sync</span>
+</div>
+<span class="text-label-md font-label-md text-on-tertiary-container">ACTIVE</span>
+</div>
+<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[98%]" style="transition: width 1s ease-in-out;"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Recent Activity -->
+<div class="col-span-12 lg:col-span-4">
+<div class="bg-surface border border-outline-variant h-full rounded-lg flex flex-col">
+<div class="p-lg border-b border-outline-variant flex justify-between items-center">
+<h4 class="font-headline-sm text-headline-sm font-bold">Recent Activity</h4>
+<button class="text-primary font-label-md text-label-md hover:underline">View All</button>
+</div>
+<div class="flex-1 overflow-y-auto p-md space-y-md">
+<!-- Activity Item 1 -->
+<div class="flex gap-md p-sm hover:bg-surface-container-low transition-colors rounded">
+<div class="flex-shrink-0 w-10 h-10 rounded-full bg-tertiary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-on-tertiary-fixed-variant text-[20px]" data-icon="inventory">inventory</span>
+</div>
+<div>
+<p class="font-body-md text-body-md text-on-surface"><strong>Stock Import:</strong> 42 new units added to Brussels Hub.</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-xs">2 minutes ago • Automated Sync</p>
+</div>
+</div>
+<!-- Activity Item 2 -->
+<div class="flex gap-md p-sm hover:bg-surface-container-low transition-colors rounded">
+<div class="flex-shrink-0 w-10 h-10 rounded-full bg-secondary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-fixed-variant text-[20px]" data-icon="bookmark_added">bookmark_added</span>
+</div>
+<div>
+<p class="font-body-md text-body-md text-on-surface"><strong>New Reservation:</strong> VIN #49283 reserved by Enterprise Rental.</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-xs">15 minutes ago • User: Sarah M.</p>
+<div class="mt-sm">
+<span class="px-sm py-xs bg-secondary-container text-on-secondary-container text-[10px] font-bold rounded-full">RESERVED</span>
+</div>
+</div>
+</div>
+<!-- Activity Item 3 -->
+<div class="flex gap-md p-sm hover:bg-surface-container-low transition-colors rounded">
+<div class="flex-shrink-0 w-10 h-10 rounded-full bg-error-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-error-container text-[20px]" data-icon="gpp_maybe">gpp_maybe</span>
+</div>
+<div>
+<p class="font-body-md text-body-md text-on-surface"><strong>Damage Reported:</strong> Unit #1029 (Audi A4) reported damaged on transit.</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-xs">1 hour ago • Logistics Partner</p>
+<div class="mt-sm">
+<span class="px-sm py-xs bg-error text-white text-[10px] font-bold rounded-full">URGENT</span>
+</div>
+</div>
+</div>
+<!-- Activity Item 4 -->
+<div class="flex gap-md p-sm hover:bg-surface-container-low transition-colors rounded">
+<div class="flex-shrink-0 w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-fixed-variant text-[20px]" data-icon="local_shipping">local_shipping</span>
+</div>
+<div>
+<p class="font-body-md text-body-md text-on-surface"><strong>Status Update:</strong> 15 units dispatched to Hamburg Terminal.</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-xs">3 hours ago • Fleet System</p>
+</div>
+</div>
+<!-- Activity Item 5 -->
+<div class="flex gap-md p-sm hover:bg-surface-container-low transition-colors rounded">
+<div class="flex-shrink-0 w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]" data-icon="person">person</span>
+</div>
+<div>
+<p class="font-body-md text-body-md text-on-surface"><strong>Account Change:</strong> New user permissions granted to David L.</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-xs">5 hours ago • Admin Action</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Detail Section: High-End Inventory Cards (Asymmetric Grid) -->
+<section class="mt-xl">
+<div class="flex justify-between items-end mb-lg">
+<div>
+<h4 class="font-headline-sm text-headline-sm font-bold">Priority Stock</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Items requiring immediate attention or dispatch</p>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg">
+<!-- Card 1 -->
+<div class="bg-surface border border-outline-variant overflow-hidden group rounded-lg">
+<div class="h-48 relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A high-end, silver executive sedan parked in a minimalist, architectural concrete parking structure with dramatic linear lighting. The vehicle is captured from a front three-quarter angle, emphasizing its sleek, aerodynamic profile and premium finishes. The overall mood is sophisticated, clean, and highly professional, reflecting an elite corporate fleet aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBo2pT7LDREcx-Og9Qyg0CCBsr2_RD_6YzToE6sOGlx_bpwEuess5ifENsNRLH-gAa-GsicgedeFqVYaH0_JFdglBjhRsbPaQNbz0U3Ct_POXSerjNuT5YzJCHlteHs64IBiU2ltpC9KSYqQeQ5AnYDdUqvLV2NWHF2iJ1bh3Bg0H085bifYPPLx2w9fCTGVNqiowWqwODMZ6n24bJMCtnamTtEEKgPeXOFEj7SkLAB89T1BaMrtkB56OkTuKIgWAagIYoW7_KxIqqZ"/>
+<div class="absolute top-md right-md">
+<span class="px-md py-1 bg-surface-container-highest text-on-surface text-[10px] font-bold rounded-full backdrop-blur-md">VIN: BR4920</span>
+</div>
+</div>
+<div class="p-md space-y-sm">
+<div class="flex justify-between items-start">
+<h5 class="font-label-md text-label-md font-black">2024 Executive Model S</h5>
+<span class="px-sm py-xs bg-tertiary-fixed text-on-tertiary-fixed-variant text-[10px] font-bold rounded">AVAILABLE</span>
+</div>
+<div class="grid grid-cols-2 gap-sm border-t border-outline-variant pt-sm">
+<div>
+<p class="text-[10px] text-outline uppercase tracking-tighter">Location</p>
+<p class="font-body-sm text-body-sm">Berlin Terminal</p>
+</div>
+<div>
+<p class="text-[10px] text-outline uppercase tracking-tighter">Mileage</p>
+<p class="font-body-sm text-body-sm">124 km</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface border border-outline-variant overflow-hidden group rounded-lg">
+<div class="h-48 relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A rugged, matte black electric SUV positioned against a vast, overcast landscape with a modern charging station in the foreground. The lighting is cool and diffused, highlighting the vehicle's bold contours and textured surfaces. The style is minimalist and high-tech, focusing on sustainable logistics and advanced vehicle technology." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtjWDi1vfpgb53pym-u4etkAGtGCfL9XZJaG8d8NTQR12TULygRVVsbcBWVVQKW_xcTfbjzF9CffU-oP9LT7Gyw_EJCpBYbSLBHrbUaUNS9uuPSMIZ8Trjt3XvTRz4nq7Mm_9POZkOzklFi7DrAUxomxLDV0D-k_V63DNmFmxYQkptLnzuxBjB7Tt7OFeP_gM1KYiIq7e6giGYg4FPjRWT-FodfcBa1kkguBDOKOCkd-Svn_iYXPja6OFFiKv4nZHuRzXrR0p1SJoW"/>
+<div class="absolute top-md right-md">
+<span class="px-md py-1 bg-surface-container-highest text-on-surface text-[10px] font-bold rounded-full backdrop-blur-md">VIN: EX9021</span>
+</div>
+</div>
+<div class="p-md space-y-sm">
+<div class="flex justify-between items-start">
+<h5 class="font-label-md text-label-md font-black">2024 Terrain EV-X</h5>
+<span class="px-sm py-xs bg-secondary-container text-on-secondary-container text-[10px] font-bold rounded">RESERVED</span>
+</div>
+<div class="grid grid-cols-2 gap-sm border-t border-outline-variant pt-sm">
+<div>
+<p class="text-[10px] text-outline uppercase tracking-tighter">Location</p>
+<p class="font-body-sm text-body-sm">Munich Hub</p>
+</div>
+<div>
+<p class="text-[10px] text-outline uppercase tracking-tighter">Client</p>
+<p class="font-body-sm text-body-sm">Siemens AG</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface border border-outline-variant overflow-hidden group rounded-lg">
+<div class="h-48 relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A pristine white commercial logistics van parked in a bright, futuristic warehouse with clean white floors and soft orange ambient lighting. The van's side panel is blank and ready for branding. The aesthetic is extremely clean, orderly, and emphasizes operational efficiency and cargo space in a modern logistics environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUoAQSXw3MUYzkM5dJQLI9RDzBytj5yRvLueJFjbGfH4EUw4EoFovcxf29UpOEclwJigFwR_6mSlnppnLWpDL284BrcgxvZRcwp4NZPL4YeUX82ad_qJiU8s6poKTD-WIu7LM7SSLb71k3JIxg7tm0Sl4aIry9Kq1wfpe_WyQhboQrG2azjEYOlyqCRv8uEp1OHmkKMod1MaVS_wgfTpCc3dEfUsxY7Sx3dqw05YBzUjtyNlrGkk5zZM7cno6uCmFaXE8_wMGBbtk3"/>
+<div class="absolute top-md right-md">
+<span class="px-md py-1 bg-surface-container-highest text-on-surface text-[10px] font-bold rounded-full backdrop-blur-md">VIN: VN3328</span>
+</div>
+</div>
+<div class="p-md space-y-sm">
+<div class="flex justify-between items-start">
+<h5 class="font-label-md text-label-md font-black">2023 Pro-Hauler Max</h5>
+<span class="px-sm py-xs bg-error-container text-on-error-container text-[10px] font-bold rounded">MAINTENANCE</span>
+</div>
+<div class="grid grid-cols-2 gap-sm border-t border-outline-variant pt-sm">
+<div>
+<p class="text-[10px] text-outline uppercase tracking-tighter">Location</p>
+<p class="font-body-sm text-body-sm">Hamburg Port</p>
+</div>
+<div>
+<p class="text-[10px] text-outline uppercase tracking-tighter">Status</p>
+<p class="font-body-sm text-body-sm">Safety Inspection</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<script>
+        // Simple micro-interactions
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.bg-surface');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    card.style.borderColor = '#131b2e';
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.borderColor = '#c6c6cd';
+                });
+            });
+
+            // Dynamic number animation simulation
+            const animateNumbers = () => {
+                const headers = document.querySelectorAll('h3');
+                headers.forEach(h3 => {
+                    const originalValue = h3.innerText;
+                    if(originalValue.includes(',')) return; // skip formatted
+                    let val = parseInt(originalValue);
+                    if(isNaN(val)) return;
+                    h3.innerText = '0';
+                    let count = 0;
+                    let speed = 20;
+                    let step = Math.ceil(val / 50);
+                    let interval = setInterval(() => {
+                        count += step;
+                        if(count >= val) {
+                            h3.innerText = originalValue;
+                            clearInterval(interval);
+                        } else {
+                            h3.innerText = count;
+                        }
+                    }, speed);
+                });
+            }
+            // animateNumbers(); // Trigger on load if desired
+        });
+    </script>
+</body></html>

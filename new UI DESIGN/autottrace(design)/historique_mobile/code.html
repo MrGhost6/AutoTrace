@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>FleetSync - Activity Log</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+                  "surface-tint": "#565e74",
+                  "tertiary-fixed": "#cce5ff",
+                  "tertiary": "#000000",
+                  "on-error-container": "#93000a",
+                  "tertiary-container": "#001d31",
+                  "on-secondary-fixed": "#0d1c2f",
+                  "on-tertiary-container": "#188ace",
+                  "surface-bright": "#f8f9ff",
+                  "surface-container-high": "#dce9ff",
+                  "on-primary": "#ffffff",
+                  "error": "#ba1a1a",
+                  "primary-container": "#131b2e",
+                  "tertiary-fixed-dim": "#93ccff",
+                  "on-background": "#0b1c30",
+                  "on-tertiary-fixed-variant": "#004b73",
+                  "on-error": "#ffffff",
+                  "on-surface": "#0b1c30",
+                  "error-container": "#ffdad6",
+                  "on-secondary-container": "#57657b",
+                  "on-secondary": "#ffffff",
+                  "outline": "#76777d",
+                  "secondary-fixed-dim": "#b9c7e0",
+                  "secondary": "#515f74",
+                  "surface-container": "#e5eeff",
+                  "on-primary-fixed-variant": "#3f465c",
+                  "secondary-fixed": "#d5e3fd",
+                  "primary": "#000000",
+                  "inverse-primary": "#bec6e0",
+                  "surface-dim": "#cbdbf5",
+                  "surface": "#f8f9ff",
+                  "inverse-surface": "#213145",
+                  "on-tertiary": "#ffffff",
+                  "primary-fixed-dim": "#bec6e0",
+                  "background": "#f8f9ff",
+                  "inverse-on-surface": "#eaf1ff",
+                  "on-secondary-fixed-variant": "#3a485c",
+                  "on-primary-container": "#7c839b",
+                  "on-tertiary-fixed": "#001d31",
+                  "primary-fixed": "#dae2fd",
+                  "surface-container-highest": "#d3e4fe",
+                  "on-surface-variant": "#45464d",
+                  "on-primary-fixed": "#131b2e",
+                  "outline-variant": "#c6c6cd",
+                  "surface-container-lowest": "#ffffff",
+                  "secondary-container": "#d5e3fd",
+                  "surface-variant": "#d3e4fe",
+                  "surface-container-low": "#eff4ff"
+          },
+          "borderRadius": {
+                  "DEFAULT": "0.125rem",
+                  "lg": "0.25rem",
+                  "xl": "0.5rem",
+                  "full": "0.75rem"
+          },
+          "spacing": {
+                  "touch-target-min": "48px",
+                  "margin-mobile": "1rem",
+                  "stack-md": "1rem",
+                  "gutter-mobile": "0.75rem",
+                  "stack-sm": "0.5rem",
+                  "stack-lg": "1.5rem"
+          },
+          "fontFamily": {
+                  "label-md": ["Public Sans"],
+                  "headline-md-mobile": ["Public Sans"],
+                  "body-md": ["Public Sans"],
+                  "body-lg": ["Public Sans"],
+                  "data-tabular": ["Public Sans"],
+                  "headline-lg-mobile": ["Public Sans"]
+          },
+          "fontSize": {
+                  "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                  "headline-md-mobile": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                  "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                  "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                  "data-tabular": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                  "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Public Sans', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .scroll-hide::-webkit-scrollbar {
+      display: none;
+    }
+    .scroll-hide {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .timeline-line::before {
+      content: '';
+      position: absolute;
+      left: 23px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background-color: #c6c6cd; /* outline-variant */
+      z-index: 0;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full bg-surface border-b border-outline-variant flex justify-between items-center h-16 px-margin-mobile z-50">
+<div class="flex items-center gap-stack-sm text-primary">
+<span class="material-symbols-outlined text-headline-lg-mobile" style="font-variation-settings: 'FILL' 1;">local_shipping</span>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface font-bold">FleetSync</h1>
+</div>
+<button class="active:opacity-80 transition-opacity p-2 rounded-full hover:bg-surface-container">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+</button>
+</header>
+<!-- Main Canvas -->
+<main class="pt-20 pb-24 px-margin-mobile">
+<!-- Filter Section (Bento Inspired Horizontal Scroll) -->
+<section class="mb-stack-lg">
+<div class="flex justify-between items-end mb-stack-sm">
+<h2 class="font-headline-md-mobile text-headline-md-mobile text-on-surface">Activity Log</h2>
+<span class="font-label-md text-label-md text-on-surface-variant">Last 24 hours</span>
+</div>
+<div class="flex gap-stack-sm overflow-x-auto scroll-hide pb-2">
+<!-- Date Picker Chip -->
+<button class="flex items-center gap-2 px-4 py-2 bg-surface-container border border-outline-variant rounded-full whitespace-nowrap active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+<span class="font-label-md text-label-md">Today, Oct 24</span>
+</button>
+<!-- Filter Action Type -->
+<button class="flex items-center gap-2 px-4 py-2 bg-secondary-container text-on-secondary-container rounded-full whitespace-nowrap active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+<span class="font-label-md text-label-md">All Actions</span>
+</button>
+<!-- User Tag Filter -->
+<button class="flex items-center gap-2 px-4 py-2 bg-surface-container border border-outline-variant rounded-full whitespace-nowrap active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined text-[18px]">person</span>
+<span class="font-label-md text-label-md">Team: Dispatch</span>
+</button>
+<!-- Status Filter -->
+<button class="flex items-center gap-2 px-4 py-2 bg-surface-container border border-outline-variant rounded-full whitespace-nowrap active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined text-[18px]">emergency</span>
+<span class="font-label-md text-label-md">Priority</span>
+</button>
+</div>
+</section>
+<!-- Activity Timeline -->
+<section class="relative timeline-line">
+<!-- Timeline Item 1 -->
+<div class="relative flex gap-stack-md mb-stack-lg">
+<div class="z-10 bg-primary-container text-on-primary border-4 border-background w-12 h-12 flex items-center justify-center rounded-full flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">local_shipping</span>
+</div>
+<div class="flex-grow bg-surface-container-low border border-outline-variant p-4 rounded-xl shadow-sm">
+<div class="flex justify-between items-start mb-2">
+<div>
+<p class="font-label-md text-label-md text-on-secondary-container mb-1">TRIP STARTED</p>
+<h3 class="font-body-lg text-body-lg font-bold text-on-surface">Route #4402 Initiated</h3>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">14:20</span>
+</div>
+<div class="flex items-center gap-2 mb-3">
+<div class="w-6 h-6 rounded-full bg-cover bg-center" data-alt="Close-up headshot of a professional truck driver wearing a company uniform and a blue cap, set against a blurred industrial background. High-quality corporate portrait photography with soft natural lighting, showing a reliable and friendly expression." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAaV3LHBB6fanQIRvy4NE5_9sjLb_iFAptu_pFZ1kVPWvMth6boMlnugNquEsUx6roVT1klF_phn0hy26N-4sq8sC41-EzdhJwB_Obg3APW_up8-fayXA_lDpOSmo76TycBaea3NvzyQzk3v7oKmYpsFr82d_cYWOkxUe9aZjFc0I2q9XTBKoOg7jtpqheWuPkda3_zGWafjDSF8iiLqtMJ7U7dweTk2U5NHBmcwV8ZWSqBfvu0o2LAaT3tJWST0x5sw0w7-yypTj0D')"></div>
+<span class="font-body-md text-body-md text-on-surface">Marcus Chen</span>
+<span class="px-2 py-0.5 bg-surface-variant text-on-surface-variant rounded font-label-md text-label-md">DRIVER</span>
+</div>
+<div class="bg-surface p-3 rounded-lg border border-outline-variant flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">location_on</span>
+<span class="font-data-tabular text-data-tabular text-on-surface">Chicago Hub North → Indianapolis Depot</span>
+</div>
+</div>
+</div>
+<!-- Timeline Item 2 -->
+<div class="relative flex gap-stack-md mb-stack-lg">
+<div class="z-10 bg-error-container text-on-error-container border-4 border-background w-12 h-12 flex items-center justify-center rounded-full flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">warning</span>
+</div>
+<div class="flex-grow bg-surface-container-low border border-outline-variant p-4 rounded-xl shadow-sm">
+<div class="flex justify-between items-start mb-2">
+<div>
+<p class="font-label-md text-label-md text-on-error-container mb-1">SENSORY ALERT</p>
+<h3 class="font-body-lg text-body-lg font-bold text-on-surface">Temp Breach: Refrigerator #9</h3>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">12:05</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-3">Compartment temperature rose above 4°C for more than 15 minutes.</p>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-error-container text-on-error-container rounded-full font-label-md text-label-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">ac_unit</span> CRITICAL
+            </span>
+<span class="px-3 py-1 bg-surface-variant text-on-surface-variant rounded-full font-label-md text-label-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">inventory_2</span> CARGO-A
+            </span>
+</div>
+</div>
+</div>
+<!-- Timeline Item 3 (System Event) -->
+<div class="relative flex gap-stack-md mb-stack-lg">
+<div class="z-10 bg-secondary-container text-on-secondary-container border-4 border-background w-12 h-12 flex items-center justify-center rounded-full flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">schedule</span>
+</div>
+<div class="flex-grow bg-surface-container-low border border-outline-variant p-4 rounded-xl shadow-sm">
+<div class="flex justify-between items-start mb-2">
+<div>
+<p class="font-label-md text-label-md text-on-secondary-container mb-1">MAINTENANCE SCHEDULED</p>
+<h3 class="font-body-lg text-body-lg font-bold text-on-surface">Vehicle #992 Oil Service</h3>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">09:45</span>
+</div>
+<div class="flex items-center gap-2 mb-3">
+<div class="w-6 h-6 rounded-full bg-cover bg-center" data-alt="Professional office portrait of a logistics coordinator with headset, looking at computer screens. The scene is bright and airy with modern office equipment, emphasizing efficiency and institutional trust. Minimalist corporate aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB1BoKDmH5BNfIviE0R2HZnHMABygTtmH2TFR82VXDUY-YpPOgI2SdtgD8N5lUmEejBKyw9WzxuuAugNKs6pJ-pzyG4U4367mjWubVCCvsUbr9kFFah9YQH56ymlsTmBh1ypQ3Nx9ANIxaekL-OfnLeX5i53asxu-0mohuoAeDICk0tPpiIFR2ZOZICgXxOodAu8NGPbL_rZxl_FG1iTglqHopyuyylsyVVbD3lp-MqVjeGg46sf3Wblf3gpd9Q13TOPmtibxptIWxa')"></div>
+<span class="font-body-md text-body-md text-on-surface">Sarah Miller</span>
+<span class="px-2 py-0.5 bg-secondary-fixed text-on-secondary-fixed-variant rounded font-label-md text-label-md">LOGISTICS</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">Booked for Friday at Westside Service Station.</p>
+</div>
+</div>
+<!-- Timeline Item 4 (Inventory) -->
+<div class="relative flex gap-stack-md mb-stack-lg">
+<div class="z-10 bg-tertiary-container text-on-tertiary-container border-4 border-background w-12 h-12 flex items-center justify-center rounded-full flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+</div>
+<div class="flex-grow bg-surface-container-low border border-outline-variant p-4 rounded-xl shadow-sm">
+<div class="flex justify-between items-start mb-2">
+<div>
+<p class="font-label-md text-label-md text-on-tertiary-container mb-1">STOCK UPDATE</p>
+<h3 class="font-body-lg text-body-lg font-bold text-on-surface">Arrival: 500 Heavy Units</h3>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">08:12</span>
+</div>
+<div class="bg-surface p-3 rounded-lg border border-outline-variant">
+<div class="flex justify-between font-data-tabular text-data-tabular mb-1">
+<span class="text-on-surface-variant">Warehouse B</span>
+<span class="text-on-surface font-bold">+500 SKU-492</span>
+</div>
+<div class="w-full bg-outline-variant h-1 rounded-full overflow-hidden">
+<div class="bg-tertiary-container h-full w-[85%]"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full h-touch-target-min flex justify-around items-center px-gutter-mobile pb-safe bg-surface border-t border-outline-variant z-50">
+<a class="flex flex-col items-center justify-center text-on-secondary-container opacity-70 active:scale-95 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-secondary-container opacity-70 active:scale-95 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">directions_car</span>
+<span class="font-label-md text-label-md">Catalogue</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 active:scale-95 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+<span class="font-label-md text-label-md">Stock</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-secondary-container opacity-70 active:scale-95 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">event_available</span>
+<span class="font-label-md text-label-md">Reservations</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-secondary-container opacity-70 active:scale-95 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+</nav>
+<script>
+    // Simple micro-interaction for chips
+    document.querySelectorAll('button').forEach(button => {
+      button.addEventListener('click', () => {
+        // Toggle visual active state (mock)
+        if (!button.classList.contains('bg-secondary-container')) {
+           // Basic logic for demonstration
+        }
+      });
+    });
+  </script>
+</body></html>

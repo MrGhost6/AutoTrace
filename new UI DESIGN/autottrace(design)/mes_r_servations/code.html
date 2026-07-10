@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Chef Commercial Hub - My Reservations</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 10px; }
+        
+        /* Glassmorphism & Elevation */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid #E2E8F0;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary": "#515f74",
+                        "primary-fixed-dim": "#bec6e0",
+                        "surface-tint": "#565e74",
+                        "on-secondary-container": "#57657b",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "surface-container-high": "#eae7e9",
+                        "tertiary-container": "#002113",
+                        "on-primary-fixed": "#131b2e",
+                        "primary-container": "#131b2e",
+                        "tertiary": "#000000",
+                        "tertiary-fixed": "#6ffbbe",
+                        "error": "#ba1a1a",
+                        "surface-dim": "#dcd9db",
+                        "surface-container": "#f0edef",
+                        "on-error": "#ffffff",
+                        "surface-bright": "#fcf8fa",
+                        "on-tertiary-fixed": "#002113",
+                        "primary": "#000000",
+                        "on-surface": "#1b1b1d",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "on-secondary-fixed": "#0d1c2f",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#c6c6cd",
+                        "on-tertiary-container": "#009668",
+                        "background": "#fcf8fa",
+                        "outline": "#76777d",
+                        "primary-fixed": "#dae2fd",
+                        "inverse-primary": "#bec6e0",
+                        "on-primary-container": "#7c839b",
+                        "on-surface-variant": "#45464d",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed-variant": "#3a485c",
+                        "secondary-fixed": "#d5e3fd",
+                        "on-error-container": "#93000a",
+                        "surface-variant": "#e4e2e4",
+                        "surface": "#fcf8fa",
+                        "secondary-fixed-dim": "#b9c7e0",
+                        "surface-container-low": "#f6f3f5",
+                        "inverse-surface": "#303032",
+                        "error-container": "#ffdad6",
+                        "surface-container-highest": "#e4e2e4",
+                        "inverse-on-surface": "#f3f0f2",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "secondary-container": "#d5e3fd",
+                        "on-background": "#1b1b1d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "base": "4px",
+                        "sm": "8px",
+                        "xl": "32px",
+                        "xs": "4px",
+                        "container-max": "1440px",
+                        "gutter": "16px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "data-mono": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "data-mono": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                        "display-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background min-h-screen">
+<!-- TopNavBar (Fixed) -->
+<header class="fixed top-0 w-full z-50 bg-surface border-b border-outline-variant">
+<div class="flex justify-between items-center px-lg py-sm w-full max-w-container-max mx-auto">
+<div class="flex items-center gap-xl">
+<span class="font-headline-md text-headline-md font-bold text-primary">Chef Commercial Hub</span>
+<nav class="hidden md:flex gap-lg items-center">
+<a class="text-on-surface-variant font-body-md text-body-md hover:bg-surface-container-high transition-colors px-sm py-xs" href="#">Dashboard</a>
+<a class="text-on-surface-variant font-body-md text-body-md hover:bg-surface-container-high transition-colors px-sm py-xs" href="#">Stock</a>
+<a class="text-primary border-b-2 border-primary font-bold pb-1 font-body-md text-body-md" href="#">History</a>
+</nav>
+</div>
+<div class="flex items-center gap-md">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="pl-xl pr-md py-xs bg-surface-container-low border border-outline-variant rounded-lg text-body-sm focus:outline-none focus:border-primary w-64" placeholder="Quick search..." type="text"/>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant cursor-pointer active:opacity-80">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant cursor-pointer active:opacity-80">settings</button>
+<div class="w-8 h-8 rounded-full bg-surface-variant overflow-hidden border border-outline-variant">
+<img class="w-full h-8 object-cover" data-alt="A professional headshot of a corporate sales executive with a friendly expression, set against a blurred minimalist office background with soft lighting and a neutral grey and navy blue color palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQYhQusEfDDKjSXicKnGDnCpb3HL5ugw3PESnLDYOgKsrU2K2uYw3qszkl5Jn6lvnHA-1WwoSAPAx-sOXXCz6LTqCvQxayHhkSbwKD6DhCamF2JwijCjkIV5FWhvqISVcIggiG2JLOs-Cy02GXiuS1jXP-bX6JtpjRUe3vrxeP8uJoM1WquQCUgyP6LCecb3gsk13VPqna_RxXyExffUmms6UqK53NXtesnZiG0sixBbV-kTbk106gSjez9W_Twm5AbUCOKeSvLNTW"/>
+</div>
+</div>
+</div>
+</header>
+<!-- SideNavBar (Fixed Left) -->
+<aside class="fixed left-0 h-full w-[240px] bg-surface-container-low border-r border-outline-variant hidden md:flex flex-col py-lg pt-[80px]">
+<div class="px-md mb-lg">
+<div class="flex items-center gap-sm mb-base">
+<div class="w-8 h-8 bg-primary rounded flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined">local_shipping</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm font-black text-primary leading-tight">Fleet Manager</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Enterprise Logistics</p>
+</div>
+</div>
+</div>
+<nav class="flex-grow px-sm flex flex-col gap-xs overflow-y-auto custom-scrollbar">
+<div class="flex items-center gap-sm px-md py-sm cursor-pointer text-on-surface-variant hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</div>
+<div class="flex items-center gap-sm px-md py-sm cursor-pointer text-on-surface-variant hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="font-label-md text-label-md">Catalogue</span>
+</div>
+<div class="flex items-center gap-sm px-md py-sm cursor-pointer text-on-surface-variant hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined">directions_car</span>
+<span class="font-label-md text-label-md">Vehicle Stock</span>
+</div>
+<!-- Active State: Reservations -->
+<div class="flex items-center gap-sm px-md py-sm cursor-pointer bg-secondary-container text-on-secondary-container font-semibold rounded-lg">
+<span class="material-symbols-outlined">event_available</span>
+<span class="font-label-md text-label-md">Reservations</span>
+</div>
+<div class="flex items-center gap-sm px-md py-sm cursor-pointer text-on-surface-variant hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined">admin_panel_settings</span>
+<span class="font-label-md text-label-md">Supervision</span>
+</div>
+<div class="flex items-center gap-sm px-md py-sm cursor-pointer text-on-surface-variant hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined">import_export</span>
+<span class="font-label-md text-label-md">Stock Import</span>
+</div>
+<div class="flex items-center gap-sm px-md py-sm cursor-pointer text-on-surface-variant hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined">history</span>
+<span class="font-label-md text-label-md">Activity Log</span>
+</div>
+<div class="flex items-center gap-sm px-md py-sm cursor-pointer text-on-surface-variant hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-md text-label-md">Users</span>
+</div>
+</nav>
+<div class="px-sm py-md border-t border-outline-variant flex flex-col gap-xs">
+<button class="w-full py-sm bg-primary text-on-primary font-label-md text-label-md rounded-lg mb-sm hover:opacity-90 active:opacity-80 transition-opacity">
+                New Reservation
+            </button>
+<div class="flex items-center gap-sm px-md py-sm cursor-pointer text-on-surface-variant hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined">help</span>
+<span class="font-label-md text-label-md">Help</span>
+</div>
+<div class="flex items-center gap-sm px-md py-sm cursor-pointer text-on-surface-variant hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-md text-label-md">Logout</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="md:ml-[240px] pt-[80px] min-h-screen px-lg pb-xl">
+<div class="max-w-container-max mx-auto">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-md mb-lg">
+<div>
+<h1 class="font-display-lg text-display-lg text-primary">My Reservations</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Tracking your active commercial pipeline and client bookings.</p>
+</div>
+<div class="flex gap-sm">
+<div class="flex items-center gap-xs px-md py-xs bg-surface-container-high rounded border border-outline-variant">
+<span class="material-symbols-outlined text-outline">filter_list</span>
+<span class="font-label-md text-label-md">Filter Status</span>
+</div>
+</div>
+</div>
+<!-- Bento Grid Metrics -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-lg mb-xl">
+<!-- Active Bookings -->
+<div class="glass-card p-lg rounded-xl flex flex-col justify-between relative overflow-hidden group">
+<div class="relative z-10">
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-xs">Active Bookings</p>
+<h3 class="font-display-lg text-display-lg text-primary">24</h3>
+<p class="text-tertiary-container font-label-md text-label-md mt-sm flex items-center gap-xs">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+                            +12% from last month
+                        </p>
+</div>
+<span class="material-symbols-outlined absolute -bottom-4 -right-4 text-8xl text-surface-container-high opacity-50 group-hover:scale-110 transition-transform">bookmark_manager</span>
+</div>
+<!-- Commission Estimate -->
+<div class="glass-card p-lg rounded-xl flex flex-col justify-between relative overflow-hidden group">
+<div class="relative z-10">
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-xs">Commission Est.</p>
+<h3 class="font-display-lg text-display-lg text-primary">$12,450</h3>
+<p class="text-on-surface-variant font-label-md text-label-md mt-sm">Projected for Q3 closure</p>
+</div>
+<span class="material-symbols-outlined absolute -bottom-4 -right-4 text-8xl text-surface-container-high opacity-50 group-hover:scale-110 transition-transform">payments</span>
+</div>
+<!-- Upcoming Deliveries -->
+<div class="glass-card p-lg rounded-xl flex flex-col justify-between relative overflow-hidden group">
+<div class="relative z-10">
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-xs">Upcoming Deliveries</p>
+<h3 class="font-display-lg text-display-lg text-primary">08</h3>
+<p class="text-on-surface-variant font-label-md text-label-md mt-sm">Next delivery in 48 hours</p>
+</div>
+<span class="material-symbols-outlined absolute -bottom-4 -right-4 text-8xl text-surface-container-high opacity-50 group-hover:scale-110 transition-transform">local_shipping</span>
+</div>
+</div>
+<!-- Simplified List View -->
+<div class="bg-surface rounded-xl border border-outline-variant overflow-hidden">
+<div class="px-lg py-md border-b border-outline-variant flex justify-between items-center bg-surface-container-low">
+<h2 class="font-headline-sm text-headline-sm text-primary">Reservation Pipeline</h2>
+<span class="font-label-md text-label-md text-on-surface-variant">Showing 15 of 24 reservations</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="px-lg py-sm font-label-md text-label-md text-outline uppercase">Client Name</th>
+<th class="px-lg py-sm font-label-md text-label-md text-outline uppercase">Vehicle Details</th>
+<th class="px-lg py-sm font-label-md text-label-md text-outline uppercase">Date Range</th>
+<th class="px-lg py-sm font-label-md text-label-md text-outline uppercase">Status</th>
+<th class="px-lg py-sm font-label-md text-label-md text-outline uppercase text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center font-bold text-primary">JS</div>
+<div>
+<p class="font-body-md text-body-md font-semibold text-primary">James Smith</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Global Logisics Ltd.</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-md">
+<p class="font-body-md text-body-md text-primary">2024 Scania P-Series</p>
+<p class="font-data-mono text-data-mono text-on-surface-variant">VIN: SC2024-XP992</p>
+</td>
+<td class="px-lg py-md">
+<p class="font-body-md text-body-md text-primary">Oct 12 - Oct 28</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">16 Days remaining</p>
+</td>
+<td class="px-lg py-md">
+<span class="inline-flex items-center px-sm py-[2px] rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">
+                                        Reserved
+                                    </span>
+</td>
+<td class="px-lg py-md text-right">
+<div class="flex justify-end gap-sm opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="px-md py-xs border border-outline text-on-surface-variant font-label-md text-label-md rounded hover:bg-surface-container-high">Extend</button>
+<button class="px-md py-xs bg-error-container text-on-error-container font-label-md text-label-md rounded hover:opacity-90">Cancel</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low transition-colors group bg-surface-container-lowest">
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-secondary-fixed flex items-center justify-center font-bold text-on-secondary-fixed">ME</div>
+<div>
+<p class="font-body-md text-body-md font-semibold text-primary">Maria Elena</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Urban Freight solutions</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-md">
+<p class="font-body-md text-body-md text-primary">2023 Volvo FH16</p>
+<p class="font-data-mono text-data-mono text-on-surface-variant">VIN: VO2023-LL104</p>
+</td>
+<td class="px-lg py-md">
+<p class="font-body-md text-body-md text-primary">Nov 01 - Nov 15</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Pending delivery</p>
+</td>
+<td class="px-lg py-md">
+<span class="inline-flex items-center px-sm py-[2px] rounded-full text-xs font-semibold bg-amber-100 text-amber-800">
+                                        Available
+                                    </span>
+</td>
+<td class="px-lg py-md text-right">
+<div class="flex justify-end gap-sm opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="px-md py-xs border border-outline text-on-surface-variant font-label-md text-label-md rounded hover:bg-surface-container-high">Extend</button>
+<button class="px-md py-xs bg-error-container text-on-error-container font-label-md text-label-md rounded hover:opacity-90">Cancel</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-tertiary-fixed flex items-center justify-center font-bold text-on-tertiary-fixed">TK</div>
+<div>
+<p class="font-body-md text-body-md font-semibold text-primary">Thomas K.</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">EuroExpress Carriers</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-md">
+<p class="font-body-md text-body-md text-primary">2024 Mercedes Actros</p>
+<p class="font-data-mono text-data-mono text-on-surface-variant">VIN: MB2024-ZK005</p>
+</td>
+<td class="px-lg py-md">
+<p class="font-body-md text-body-md text-primary">Oct 05 - Oct 25</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Active lease</p>
+</td>
+<td class="px-lg py-md">
+<span class="inline-flex items-center px-sm py-[2px] rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">
+                                        Reserved
+                                    </span>
+</td>
+<td class="px-lg py-md text-right">
+<div class="flex justify-end gap-sm opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="px-md py-xs border border-outline text-on-surface-variant font-label-md text-label-md rounded hover:bg-surface-container-high">Extend</button>
+<button class="px-md py-xs bg-error-container text-on-error-container font-label-md text-label-md rounded hover:opacity-90">Cancel</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination / Footer -->
+<div class="px-lg py-sm border-t border-outline-variant flex justify-between items-center bg-surface-container-lowest">
+<button class="text-on-surface-variant hover:text-primary disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<div class="flex gap-md">
+<span class="px-sm py-xs bg-primary text-on-primary rounded text-xs font-bold">1</span>
+<span class="px-sm py-xs hover:bg-surface-container-high rounded text-xs cursor-pointer">2</span>
+<span class="px-sm py-xs hover:bg-surface-container-high rounded text-xs cursor-pointer">3</span>
+</div>
+<button class="text-on-surface-variant hover:text-primary">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Secondary Activity / Timeline (Asymmetric Layout) -->
+<div class="mt-xl grid grid-cols-1 lg:grid-cols-12 gap-lg">
+<div class="lg:col-span-8">
+<div class="glass-card p-lg rounded-xl">
+<h3 class="font-headline-sm text-headline-sm text-primary mb-md">Recent Actions</h3>
+<div class="space-y-md">
+<div class="flex gap-md items-start">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-emerald-600">check_circle</span>
+</div>
+<div>
+<p class="font-body-md text-body-md text-primary"><span class="font-bold">Reservation Extended</span> for James Smith (Scania P-Series)</p>
+<p class="font-body-sm text-body-sm text-outline">Today at 10:45 AM</p>
+</div>
+</div>
+<div class="flex gap-md items-start">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-amber-600">add_task</span>
+</div>
+<div>
+<p class="font-body-md text-body-md text-primary"><span class="font-bold">New Booking</span> request from Maria Elena (Volvo FH16)</p>
+<p class="font-body-sm text-body-sm text-outline">Yesterday at 4:20 PM</p>
+</div>
+</div>
+<div class="flex gap-md items-start">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-error">cancel</span>
+</div>
+<div>
+<p class="font-body-md text-body-md text-primary"><span class="font-bold">Request Cancelled</span> by Client: Global Carriers</p>
+<p class="font-body-sm text-body-sm text-outline">Oct 14, 2024 at 11:15 AM</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="lg:col-span-4">
+<div class="glass-card p-lg rounded-xl bg-primary text-on-primary h-full">
+<h3 class="font-headline-sm text-headline-sm mb-md">Sales Performance</h3>
+<div class="space-y-lg">
+<div>
+<div class="flex justify-between font-label-md text-label-md mb-xs">
+<span>Target Progress</span>
+<span>75%</span>
+</div>
+<div class="w-full bg-on-primary-fixed-variant h-2 rounded-full overflow-hidden">
+<div class="bg-tertiary-fixed h-full" style="width: 75%"></div>
+</div>
+</div>
+<div class="flex flex-col gap-sm">
+<div class="flex justify-between items-center py-sm border-b border-on-primary-fixed-variant">
+<span class="font-body-sm text-body-sm">Avg. Deal Size</span>
+<span class="font-bold font-data-mono text-data-mono">$45,200</span>
+</div>
+<div class="flex justify-between items-center py-sm border-b border-on-primary-fixed-variant">
+<span class="font-body-sm text-body-sm">Conversion Rate</span>
+<span class="font-bold font-data-mono text-data-mono">18.4%</span>
+</div>
+<div class="flex justify-between items-center py-sm">
+<span class="font-body-sm text-body-sm">Rank among team</span>
+<span class="font-bold font-data-mono text-data-mono">#3</span>
+</div>
+</div>
+<button class="w-full py-md bg-on-primary text-primary font-bold rounded-lg hover:bg-surface-container-lowest transition-colors">
+                                View Full Analytics
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Mobile Navigation Shell -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-surface border-t border-outline-variant flex justify-around py-sm z-50">
+<button class="flex flex-col items-center text-outline">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px]">Dash</span>
+</button>
+<button class="flex flex-col items-center text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">event_available</span>
+<span class="text-[10px] font-bold">Resv</span>
+</button>
+<button class="flex flex-col items-center text-outline">
+<span class="material-symbols-outlined">directions_car</span>
+<span class="text-[10px]">Stock</span>
+</button>
+<button class="flex flex-col items-center text-outline">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px]">Profile</span>
+</button>
+</nav>
+<script>
+        // Simple Interaction logic
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', function() {
+                this.classList.add('scale-95');
+                setTimeout(() => this.classList.remove('scale-95'), 100);
+            });
+        });
+
+        // Add sticky header behavior
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 0) {
+                header.classList.add('shadow-sm');
+            } else {
+                header.classList.remove('shadow-sm');
+            }
+        });
+    </script>
+</body></html>

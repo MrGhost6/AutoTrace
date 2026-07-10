@@ -1,0 +1,6 @@
+ALTER TABLE vehicles
+  ADD COLUMN statut VARCHAR(100) DEFAULT NULL AFTER last_source,
+  ADD COLUMN entree_stock DATE DEFAULT NULL AFTER statut,
+  ADD COLUMN registration VARCHAR(50) DEFAULT NULL AFTER entree_stock,
+  ADD COLUMN owner VARCHAR(255) DEFAULT NULL AFTER registration,
+  ADD COLUMN comment TEXT DEFAULT NULL AFTER owner;

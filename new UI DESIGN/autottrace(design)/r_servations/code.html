@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Reservations Hub | Fleet Manager</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; height: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 10px; }
+        .status-pulse { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .5; } }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary": "#515f74",
+                        "primary-fixed-dim": "#bec6e0",
+                        "surface-tint": "#565e74",
+                        "on-secondary-container": "#57657b",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "surface-container-high": "#eae7e9",
+                        "tertiary-container": "#002113",
+                        "on-primary-fixed": "#131b2e",
+                        "primary-container": "#131b2e",
+                        "tertiary": "#000000",
+                        "tertiary-fixed": "#6ffbbe",
+                        "error": "#ba1a1a",
+                        "surface-dim": "#dcd9db",
+                        "surface-container": "#f0edef",
+                        "on-error": "#ffffff",
+                        "surface-bright": "#fcf8fa",
+                        "on-tertiary-fixed": "#002113",
+                        "primary": "#000000",
+                        "on-surface": "#1b1b1d",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "on-secondary-fixed": "#0d1c2f",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#c6c6cd",
+                        "on-tertiary-container": "#009668",
+                        "background": "#fcf8fa",
+                        "outline": "#76777d",
+                        "primary-fixed": "#dae2fd",
+                        "inverse-primary": "#bec6e0",
+                        "on-primary-container": "#7c839b",
+                        "on-surface-variant": "#45464d",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed-variant": "#3a485c",
+                        "secondary-fixed": "#d5e3fd",
+                        "on-error-container": "#93000a",
+                        "surface-variant": "#e4e2e4",
+                        "surface": "#fcf8fa",
+                        "secondary-fixed-dim": "#b9c7e0",
+                        "surface-container-low": "#f6f3f5",
+                        "inverse-surface": "#303032",
+                        "error-container": "#ffdad6",
+                        "surface-container-highest": "#e4e2e4",
+                        "inverse-on-surface": "#f3f0f2",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "secondary-container": "#d5e3fd",
+                        "on-background": "#1b1b1d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "base": "4px",
+                        "sm": "8px",
+                        "xl": "32px",
+                        "xs": "4px",
+                        "container-max": "1440px",
+                        "gutter": "16px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "data-mono": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "data-mono": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                        "display-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background min-h-screen">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-surface border-b border-outline-variant">
+<div class="flex justify-between items-center px-lg py-sm w-full max-w-container-max mx-auto">
+<div class="flex items-center gap-xl">
+<span class="font-headline-md text-headline-md font-bold text-primary">Chef Commercial Hub</span>
+<nav class="hidden md:flex gap-md items-center">
+<a class="text-on-surface-variant font-body-md text-body-md hover:bg-surface-container-high transition-colors px-sm py-xs" href="#">Dashboard</a>
+<a class="text-on-surface-variant font-body-md text-body-md hover:bg-surface-container-high transition-colors px-sm py-xs" href="#">Stock</a>
+<a class="text-on-surface-variant font-body-md text-body-md hover:bg-surface-container-high transition-colors px-sm py-xs" href="#">History</a>
+</nav>
+</div>
+<div class="flex items-center gap-md">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="pl-xl pr-md py-xs bg-surface-container rounded-lg border-none focus:ring-2 focus:ring-primary w-64 text-body-sm font-body-sm" placeholder="Search reservations..." type="text"/>
+</div>
+<button class="material-symbols-outlined text-primary cursor-pointer active:opacity-80 p-xs hover:bg-surface-container-high rounded-full">notifications</button>
+<button class="material-symbols-outlined text-primary cursor-pointer active:opacity-80 p-xs hover:bg-surface-container-high rounded-full">settings</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a corporate fleet logistics manager in a modern, brightly lit office environment. The individual is wearing a crisp white shirt, and the background is blurred to show a minimalist workspace with glass partitions and soft, natural lighting. High-end professional photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDXO8v45aVv1wtJstB02yJYbWRQ_2yBtWU6w4kPIHrwz3NSCZHwk5mdjJdYAE37JHtM_1SuzndWSEQcODz-Dsz3koPCbu9wcCAY6FLYdWPCxkH4z1qTDX-HyJlcVOZKZlZdXVGE8HCeVexRG-_bDWnx83lmWJwbqFlpNz2KTEFYIPMkHdH5SuYnD2ty1hoII-G6aKkdqBJSVptfaMJf1bPPIohCemVAdskvkSegr8-KuGyuw9R4pd7kGDyv1IZK-ZiJ_mANygIbMrM"/>
+</div>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 h-full w-[240px] bg-surface-container-low border-r border-outline-variant hidden lg:flex flex-col py-lg mt-[56px]">
+<div class="px-md mb-xl">
+<div class="flex items-center gap-sm mb-base">
+<div class="w-8 h-8 bg-primary text-on-primary flex items-center justify-center rounded">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">directions_car</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm font-black text-primary leading-tight">Fleet Manager</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Enterprise Logistics</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 px-sm space-y-1">
+<a class="flex items-center gap-sm px-md py-sm cursor-pointer text-on-surface-variant font-body-sm text-body-sm hover:bg-surface-container-high transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-sm px-md py-sm cursor-pointer text-on-surface-variant font-body-sm text-body-sm hover:bg-surface-container-high transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">menu_book</span>
+                Catalogue
+            </a>
+<a class="flex items-center gap-sm px-md py-sm cursor-pointer text-on-surface-variant font-body-sm text-body-sm hover:bg-surface-container-high transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">directions_car</span>
+                Vehicle Stock
+            </a>
+<a class="flex items-center gap-sm px-md py-sm cursor-pointer bg-secondary-container text-on-secondary-container font-semibold rounded-lg" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">event_available</span>
+                Reservations
+            </a>
+<a class="flex items-center gap-sm px-md py-sm cursor-pointer text-on-surface-variant font-body-sm text-body-sm hover:bg-surface-container-high transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">admin_panel_settings</span>
+                Supervision
+            </a>
+<a class="flex items-center gap-sm px-md py-sm cursor-pointer text-on-surface-variant font-body-sm text-body-sm hover:bg-surface-container-high transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">import_export</span>
+                Stock Import
+            </a>
+<a class="flex items-center gap-sm px-md py-sm cursor-pointer text-on-surface-variant font-body-sm text-body-sm hover:bg-surface-container-high transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">history</span>
+                Activity Log
+            </a>
+<a class="flex items-center gap-sm px-md py-sm cursor-pointer text-on-surface-variant font-body-sm text-body-sm hover:bg-surface-container-high transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">group</span>
+                Users
+            </a>
+</nav>
+<div class="mt-auto px-md py-md border-t border-outline-variant">
+<button class="w-full bg-primary text-on-primary py-sm rounded-lg font-label-md text-label-md flex items-center justify-center gap-xs active:opacity-90 transition-opacity mb-md">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                New Reservation
+            </button>
+<div class="space-y-1">
+<a class="flex items-center gap-sm px-md py-sm cursor-pointer text-on-surface-variant font-body-sm text-body-sm hover:bg-surface-container-high transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">help</span>
+                    Help
+                </a>
+<a class="flex items-center gap-sm px-md py-sm cursor-pointer text-on-surface-variant font-body-sm text-body-sm hover:bg-surface-container-high transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">logout</span>
+                    Logout
+                </a>
+</div>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="lg:ml-[240px] pt-[56px] min-h-screen">
+<div class="max-w-container-max mx-auto px-lg py-xl">
+<!-- Page Header & Stats -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-md mb-xl">
+<div>
+<h1 class="font-display-lg text-display-lg text-primary">Reservations Hub</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-xs">Central management for all active and upcoming vehicle bookings.</p>
+</div>
+<div class="flex gap-sm">
+<div class="bg-surface p-md border border-outline-variant rounded-xl flex items-center gap-md">
+<div class="bg-secondary-container p-sm rounded-lg">
+<span class="material-symbols-outlined text-on-secondary-container">pending_actions</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">NEEDS APPROVAL</p>
+<p class="font-headline-sm text-headline-sm font-bold">12</p>
+</div>
+</div>
+<div class="bg-surface p-md border border-outline-variant rounded-xl flex items-center gap-md">
+<div class="bg-error-container p-sm rounded-lg">
+<span class="material-symbols-outlined text-on-error-container">event_busy</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">EXPIRING SOON</p>
+<p class="font-headline-sm text-headline-sm font-bold">4</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Filters Bar -->
+<div class="bg-surface border border-outline-variant rounded-xl p-md mb-lg flex flex-wrap items-center gap-md">
+<div class="flex items-center gap-sm border-r border-outline-variant pr-md">
+<span class="material-symbols-outlined text-on-surface-variant">filter_list</span>
+<span class="font-label-md text-label-md text-on-surface-variant">QUICK FILTERS:</span>
+</div>
+<button class="flex items-center gap-xs px-md py-sm bg-secondary-container text-on-secondary-container font-label-md text-label-md rounded-full">
+                    Needs Approval
+                    <span class="w-2 h-2 bg-on-secondary-container rounded-full status-pulse"></span>
+</button>
+<button class="flex items-center gap-xs px-md py-sm bg-surface-container-high text-on-surface-variant font-label-md text-label-md rounded-full border border-outline-variant hover:bg-outline-variant transition-colors">
+                    Expiring Soon
+                </button>
+<div class="flex-1"></div>
+<div class="flex border border-outline-variant rounded-lg overflow-hidden">
+<button class="px-md py-sm bg-surface-container-high text-primary border-r border-outline-variant"><span class="material-symbols-outlined">list</span></button>
+<button class="px-md py-sm bg-surface text-on-surface-variant hover:bg-surface-container-low"><span class="material-symbols-outlined">grid_view</span></button>
+</div>
+</div>
+<!-- Data Table Container -->
+<div class="bg-surface border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+<div class="overflow-x-auto custom-scrollbar">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="px-md py-md font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Res. ID</th>
+<th class="px-md py-md font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Vehicle Details</th>
+<th class="px-md py-md font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Client / Requestor</th>
+<th class="px-md py-md font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Duration</th>
+<th class="px-md py-md font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Status</th>
+<th class="px-md py-md font-label-md text-label-md text-on-surface-variant uppercase tracking-wider text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<!-- Row 1: Pending (Blue) -->
+<tr class="hover:bg-surface-container transition-colors group">
+<td class="px-md py-md font-data-mono text-data-mono text-primary">#RSV-9241</td>
+<td class="px-md py-md">
+<div class="flex items-center gap-sm">
+<div class="w-12 h-8 rounded bg-surface-container-high overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A sleek, white modern electric delivery van with a minimalist corporate branding logo on the side door. The vehicle is photographed in a high-key studio setting with soft shadows, emphasizing its clean lines and professional look. Commercial vehicle photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB497CnSgdNg2fYCagzoDO4rmyW4aZheB0W_QorDXOo-YcouZAyDNVXM0ya1J8e7D_XQtMC9A7_UJM2kKmHdSl4wrNTwXs3r5SyvsLcxrwaCzPdGkgrmqkQ28hGNbtP-wSZO9e6IebWDxGbWx8qyBY9X3YZ3zzhhuzm0PBbbxDP38N2tppE5__bFBVyWSI1UilP0t1ef1AFoaONvWLUPuWtxtF05LhOXnKmen1vFUhmuHUZmZ0QZwN9OpXpbByuaUL2-wV4xf3cHLyD"/>
+</div>
+<div>
+<p class="font-label-md text-label-md text-primary">Ford E-Transit 2024</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">VIN: 1FTBW1...4892</p>
+</div>
+</div>
+</td>
+<td class="px-md py-md">
+<p class="font-body-md text-body-md text-primary">Global Logistics Co.</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Attn: Sarah Jenkins</p>
+</td>
+<td class="px-md py-md">
+<p class="font-body-md text-body-md text-primary">Oct 24 - Oct 30</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant italic">6 Days Remaining</p>
+</td>
+<td class="px-md py-md">
+<span class="inline-flex items-center px-sm py-xs rounded-full bg-secondary-container text-on-secondary-fixed-variant font-label-md text-label-md">
+                                        Pending
+                                    </span>
+</td>
+<td class="px-md py-md text-right">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">more_vert</button>
+</td>
+</tr>
+<!-- Row 2: Approved (Green) -->
+<tr class="hover:bg-surface-container transition-colors group bg-surface-bright">
+<td class="px-md py-md font-data-mono text-data-mono text-primary">#RSV-8812</td>
+<td class="px-md py-md">
+<div class="flex items-center gap-sm">
+<div class="w-12 h-8 rounded bg-surface-container-high overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A dark grey heavy-duty pickup truck parked in a clean logistics warehouse environment. The lighting is crisp and detailed, showing the rugged texture of the tires and the metallic finish of the body. Corporate industrial aesthetic with cool tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9GBGgq2zH7yPzzVzIpop7SN6KqMUIfU7avM18d3cXm-VZo1x2H3yYEqOe1uQ6s2oXDufSx4St6V-SDqS-d4sJcnr0XPsZMFokRoC9CsuAEEPvx_xzSg96wR3D18gP8Yty7_SLsdalp11pftO2JsEXAhwM07stERDva8_RoyteIPV7crN_CAVhok0bVynrJbuUPsCkLGCeDJiaqU03Koy92pwdrPfI1XqBmKvT08AQlobfTfHuEc5BF-lm2GXoQkRJgGLcUoTetgni"/>
+</div>
+<div>
+<p class="font-label-md text-label-md text-primary">Ram 2500 Heavy Duty</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">VIN: 3C6UR5...2201</p>
+</div>
+</div>
+</td>
+<td class="px-md py-md">
+<p class="font-body-md text-body-md text-primary">Apex Construction</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Attn: David Miller</p>
+</td>
+<td class="px-md py-md">
+<p class="font-body-md text-body-md text-primary">Oct 20 - Nov 15</p>
+<p class="font-body-sm text-body-sm text-on-tertiary-container font-semibold">Starts Tomorrow</p>
+</td>
+<td class="px-md py-md">
+<span class="inline-flex items-center px-sm py-xs rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-md text-label-md">
+                                        Approved
+                                    </span>
+</td>
+<td class="px-md py-md text-right">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">more_vert</button>
+</td>
+</tr>
+<!-- Row 3: Active (Primary/Navy) -->
+<tr class="hover:bg-surface-container transition-colors group">
+<td class="px-md py-md font-data-mono text-data-mono text-primary">#RSV-7740</td>
+<td class="px-md py-md">
+<div class="flex items-center gap-sm">
+<div class="w-12 h-8 rounded bg-surface-container-high overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A silver executive sedan parked in front of a modern glass skyscraper. The reflection of the building is visible on the polished hood of the car. The lighting is early morning gold hour, providing a high-contrast, premium professional feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGst_XOmH2Xgrdby-nupxuWi1XDdQPqn7BBuCK6WiI9NFFWS9SQaaVlaqjB3vMbQ4cFUhu3jtslu4INbq7nyhGuIpPUlE63tkbnML-TcAsv0mSe4nOEYksYZCE2sImuyqPM1jQuqxX9iT7tjBGD9SNSVQP7gbCD92Ue4a7zH7_If5LMZIJx2XsY9XuXBpDLt2CGL2kLIuPdEUpAm-8PbhUU2S_Vrxe1Daq5VC4g0ASjVwVQSRBJWp0ajITtHE_qlxYu6yvZwg2JDA_"/>
+</div>
+<div>
+<p class="font-label-md text-label-md text-primary">Mercedes Sprinter Cargo</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">VIN: W1Y4E...0093</p>
+</div>
+</div>
+</td>
+<td class="px-md py-md">
+<p class="font-body-md text-body-md text-primary">City Express Couriers</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Attn: Maria Garcia</p>
+</td>
+<td class="px-md py-md">
+<p class="font-body-md text-body-md text-primary">Oct 15 - Oct 25</p>
+<p class="font-body-sm text-body-sm text-error font-semibold">Due Today</p>
+</td>
+<td class="px-md py-md">
+<span class="inline-flex items-center px-sm py-xs rounded-full bg-primary text-on-primary font-label-md text-label-md">
+                                        Active
+                                    </span>
+</td>
+<td class="px-md py-md text-right">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">more_vert</button>
+</td>
+</tr>
+<!-- Row 4: Completed (Gray) -->
+<tr class="hover:bg-surface-container transition-colors group opacity-80">
+<td class="px-md py-md font-data-mono text-data-mono text-primary">#RSV-6619</td>
+<td class="px-md py-md">
+<div class="flex items-center gap-sm">
+<div class="w-12 h-8 rounded bg-surface-container-high overflow-hidden grayscale">
+<img class="w-full h-full object-cover" data-alt="A commercial flatbed truck loaded with neatly stacked wooden pallets, parked in a paved industrial lot under overcast skies. The image is crisp with a neutral color palette, emphasizing utility and industrial function. High-detail professional vehicle photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCaaNr6Af3Rmelja10g4Yb0ZsvJUCTfwMQtzFaVZ4aZs7leuI40kQTa4NekHMzEXnrJ7-zA7YXwxaDVx2pZ7aywVpzugN4ornBD9YlQB_bnNL6YwuJQ0rllIlmxEKEW68jrF1FRRy6exEJ5pFiFUgheQJ_rDYAuTASBDxecYulXvSZ-WmFsGGlfBrfliYkmaJJOC0gl3OYcIS05muxO4qx9RY5uXlTddPqovNgxAXoP5LLMnZZ7GNwNPKl56Vw199PXEEu8_gIjUhnZ"/>
+</div>
+<div>
+<p class="font-label-md text-label-md text-primary">Ford F-550 Flatbed</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">VIN: 1FDRF...5542</p>
+</div>
+</div>
+</td>
+<td class="px-md py-md">
+<p class="font-body-md text-body-md text-primary">Build-It Supplies</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Attn: Tom Henderson</p>
+</td>
+<td class="px-md py-md">
+<p class="font-body-md text-body-md text-primary">Oct 01 - Oct 15</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Returned Oct 14</p>
+</td>
+<td class="px-md py-md">
+<span class="inline-flex items-center px-sm py-xs rounded-full bg-surface-variant text-on-surface-variant font-label-md text-label-md">
+                                        Completed
+                                    </span>
+</td>
+<td class="px-md py-md text-right">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">more_vert</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="px-md py-md bg-surface-container-low border-t border-outline-variant flex items-center justify-between">
+<p class="font-body-sm text-body-sm text-on-surface-variant">Showing 1-4 of 128 reservations</p>
+<div class="flex gap-xs">
+<button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded bg-primary text-on-primary font-label-md text-label-md">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant hover:bg-surface-container transition-colors font-label-md text-label-md">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant hover:bg-surface-container transition-colors font-label-md text-label-md">3</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Contextual Logistics Timeline Placeholder -->
+<div class="mt-xl grid grid-cols-1 md:grid-cols-3 gap-lg">
+<div class="md:col-span-2 bg-surface border border-outline-variant rounded-xl p-lg relative overflow-hidden">
+<div class="relative z-10">
+<h3 class="font-headline-sm text-headline-sm text-primary mb-md">Logistics Flow</h3>
+<div class="space-y-lg">
+<div class="flex gap-md relative">
+<div class="w-0.5 bg-primary absolute left-[15px] top-8 bottom-[-24px]"></div>
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0 z-10">
+<span class="material-symbols-outlined text-on-primary text-[18px]">assignment</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-primary">Booking Created</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">#RSV-9241 initialized by Sarah Jenkins (Global Logistics).</p>
+<p class="text-[11px] text-on-surface-variant/60 mt-xs">OCT 22, 09:45 AM</p>
+</div>
+</div>
+<div class="flex gap-md relative">
+<div class="w-0.5 border-l-2 border-dashed border-outline-variant absolute left-[15px] top-8 bottom-[-24px]"></div>
+<div class="w-8 h-8 rounded-full bg-surface-container-high border-2 border-outline-variant flex items-center justify-center shrink-0 z-10">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">rule</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Pending Approval</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Awaiting fleet manager validation for vehicle availability.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Subtle background decoration -->
+<div class="absolute -right-12 -bottom-12 opacity-5 scale-150 rotate-12">
+<span class="material-symbols-outlined text-[200px]">timeline</span>
+</div>
+</div>
+<div class="bg-primary text-on-primary rounded-xl p-lg flex flex-col justify-between">
+<div>
+<h3 class="font-headline-sm text-headline-sm mb-xs">Fleet Availability</h3>
+<p class="font-body-sm text-body-sm opacity-80">Current yard capacity and utilization.</p>
+</div>
+<div class="my-xl flex items-end gap-sm h-32">
+<div class="flex-1 bg-on-primary/20 rounded-t-sm h-[60%]"></div>
+<div class="flex-1 bg-on-primary/20 rounded-t-sm h-[85%]"></div>
+<div class="flex-1 bg-on-primary/20 rounded-t-sm h-[45%]"></div>
+<div class="flex-1 bg-tertiary-fixed rounded-t-sm h-[95%]"></div>
+<div class="flex-1 bg-on-primary/20 rounded-t-sm h-[70%]"></div>
+</div>
+<button class="w-full bg-on-primary text-primary py-sm rounded-lg font-label-md text-label-md hover:bg-opacity-90 transition-all">
+                        View Fleet Map
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<!-- Success Feedback Overlay (Micro-interaction) -->
+<div class="fixed bottom-lg right-lg transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none" id="toast-notification">
+<div class="bg-inverse-surface text-inverse-on-surface px-lg py-md rounded-xl flex items-center gap-md shadow-xl border border-outline-variant">
+<span class="material-symbols-outlined text-tertiary-fixed">check_circle</span>
+<p class="font-body-md text-body-md">Reservation Approved Successfully</p>
+</div>
+</div>
+<script>
+        // Simple micro-interaction for demonstration
+        function showToast() {
+            const toast = document.getElementById('toast-notification');
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // Simulating approval interaction on the first row action click (for demo purposes)
+        document.querySelectorAll('tr').forEach(row => {
+            row.addEventListener('click', (e) => {
+                if (e.target.tagName !== 'BUTTON') {
+                    // Logic for row selection or detail opening could go here
+                    console.log('Row clicked');
+                }
+            });
+        });
+    </script>
+</body></html>

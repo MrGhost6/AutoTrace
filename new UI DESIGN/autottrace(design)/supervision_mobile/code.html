@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>FleetSync Supervision</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-tint": "#565e74",
+                    "tertiary-fixed": "#cce5ff",
+                    "tertiary": "#000000",
+                    "on-error-container": "#93000a",
+                    "tertiary-container": "#001d31",
+                    "on-secondary-fixed": "#0d1c2f",
+                    "on-tertiary-container": "#188ace",
+                    "surface-bright": "#f8f9ff",
+                    "surface-container-high": "#dce9ff",
+                    "on-primary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "primary-container": "#131b2e",
+                    "tertiary-fixed-dim": "#93ccff",
+                    "on-background": "#0b1c30",
+                    "on-tertiary-fixed-variant": "#004b73",
+                    "on-error": "#ffffff",
+                    "on-surface": "#0b1c30",
+                    "error-container": "#ffdad6",
+                    "on-secondary-container": "#57657b",
+                    "on-secondary": "#ffffff",
+                    "outline": "#76777d",
+                    "secondary-fixed-dim": "#b9c7e0",
+                    "secondary": "#515f74",
+                    "surface-container": "#e5eeff",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "secondary-fixed": "#d5e3fd",
+                    "primary": "#000000",
+                    "inverse-primary": "#bec6e0",
+                    "surface-dim": "#cbdbf5",
+                    "surface": "#f8f9ff",
+                    "inverse-surface": "#213145",
+                    "on-tertiary": "#ffffff",
+                    "primary-fixed-dim": "#bec6e0",
+                    "background": "#f8f9ff",
+                    "inverse-on-surface": "#eaf1ff",
+                    "on-secondary-fixed-variant": "#3a485c",
+                    "on-primary-container": "#7c839b",
+                    "on-tertiary-fixed": "#001d31",
+                    "primary-fixed": "#dae2fd",
+                    "surface-container-highest": "#d3e4fe",
+                    "on-surface-variant": "#45464d",
+                    "on-primary-fixed": "#131b2e",
+                    "outline-variant": "#c6c6cd",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-container": "#d5e3fd",
+                    "surface-variant": "#d3e4fe",
+                    "surface-container-low": "#eff4ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "touch-target-min": "48px",
+                    "margin-mobile": "1rem",
+                    "stack-md": "1rem",
+                    "gutter-mobile": "0.75rem",
+                    "stack-sm": "0.5rem",
+                    "stack-lg": "1.5rem"
+            },
+            "fontFamily": {
+                    "label-md": ["Public Sans"],
+                    "headline-md-mobile": ["Public Sans"],
+                    "body-md": ["Public Sans"],
+                    "body-lg": ["Public Sans"],
+                    "data-tabular": ["Public Sans"],
+                    "headline-lg-mobile": ["Public Sans"]
+            },
+            "fontSize": {
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-md-mobile": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "data-tabular": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Public Sans', sans-serif; -webkit-font-smoothing: antialiased; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .glass-card { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(0, 0, 0, 0.05); }
+        .status-pulse { animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { transform: scale(0.95); opacity: 0.8; } 70% { transform: scale(1.1); opacity: 0.2; } 100% { transform: scale(0.95); opacity: 0; } }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center h-16 px-margin-mobile bg-surface border-b border-outline-variant">
+<div class="flex items-center gap-stack-sm">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">local_shipping</span>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface font-bold">FleetSync</h1>
+</div>
+<div class="flex items-center gap-stack-md">
+<button class="material-symbols-outlined text-on-surface-variant active:opacity-80 transition-opacity">notifications</button>
+<div class="w-8 h-8 rounded-full border border-outline-variant overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a female logistics director in a modern corporate setting. She is wearing a navy blazer and has a confident, authoritative expression. The lighting is bright and clean, emphasizing a high-stakes professional atmosphere with a soft-focus office background in slate tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGvR3t4iUCOQB3zI32Y0TUMTDmL19rmKBcD-qXWSYoOY7PU9qExonc8KFNWV22hN2-aL42W7hyKIsq0NJgj5ytsa1LQV0yCIZUvFCDYiDzg5TDUcAK2JT7G1AVV_MBG1uUuzShPPCGONR5Muzj1_72x4P1vmwLLS4WU7t4ESW7266drJTPqSh5bknz_K5UKqC0R5eO3ASAVUPkvSagU99jvuBZt-I_S1rH-sy1jBJrY5EBiaaK0FTJ5wcmHDRhfKwj3KCpV9W8ry7l"/>
+</div>
+</div>
+</header>
+<main class="pt-20 px-margin-mobile space-y-stack-lg">
+<!-- Live System Health Hero -->
+<section class="space-y-stack-sm">
+<div class="flex justify-between items-end">
+<h2 class="font-headline-md-mobile text-headline-md-mobile text-on-background">System Health</h2>
+<span class="font-label-md text-label-md text-on-tertiary-container bg-tertiary-container px-2 py-0.5 rounded-full flex items-center gap-1">
+<span class="w-1.5 h-1.5 bg-on-tertiary-container rounded-full relative">
+<span class="absolute inset-0 bg-on-tertiary-container rounded-full status-pulse"></span>
+</span>
+                    LIVE
+                </span>
+</div>
+<div class="grid grid-cols-2 gap-stack-sm">
+<!-- Metric Card 1 -->
+<div class="p-stack-md bg-surface-container rounded-xl border border-outline-variant">
+<div class="flex justify-between items-start mb-stack-sm">
+<span class="material-symbols-outlined text-on-surface-variant text-xl">router</span>
+<span class="font-label-md text-label-md text-on-primary-fixed-variant bg-primary-fixed px-2 py-0.5 rounded">99.8%</span>
+</div>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase">Uptime</p>
+<p class="font-headline-md-mobile text-headline-md-mobile text-on-surface font-bold">Stable</p>
+</div>
+<!-- Metric Card 2 -->
+<div class="p-stack-md bg-surface-container rounded-xl border border-outline-variant">
+<div class="flex justify-between items-start mb-stack-sm">
+<span class="material-symbols-outlined text-on-surface-variant text-xl">speed</span>
+<span class="font-label-md text-label-md text-on-error-container bg-error-container px-2 py-0.5 rounded">-12ms</span>
+</div>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase">Latency</p>
+<p class="font-headline-md-mobile text-headline-md-mobile text-on-surface font-bold">Optimal</p>
+</div>
+</div>
+</section>
+<!-- Critical Alerts (Horizontal Scroll / Stacked Intent) -->
+<section class="space-y-stack-sm">
+<div class="flex justify-between items-center">
+<h2 class="font-headline-md-mobile text-headline-md-mobile text-on-background">Critical Alerts</h2>
+<button class="font-label-md text-label-md text-on-secondary-fixed-variant">View All</button>
+</div>
+<div class="space-y-stack-sm">
+<!-- Alert Card 1 -->
+<div class="flex items-center gap-stack-md p-stack-md bg-error-container rounded-xl border border-error/20">
+<div class="bg-error text-on-error w-10 h-10 rounded-lg flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined">warning</span>
+</div>
+<div class="flex-1">
+<p class="font-body-lg text-body-lg font-bold text-on-error-container">Gateway Timeout</p>
+<p class="font-body-md text-body-md text-on-error-container/80">Region: Northern-EU-4 • 4m ago</p>
+</div>
+<span class="material-symbols-outlined text-on-error-container opacity-40">chevron_right</span>
+</div>
+<!-- Alert Card 2 -->
+<div class="flex items-center gap-stack-md p-stack-md bg-surface-container-high rounded-xl border border-outline-variant">
+<div class="bg-secondary text-on-secondary w-10 h-10 rounded-lg flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined">database</span>
+</div>
+<div class="flex-1">
+<p class="font-body-lg text-body-lg font-bold text-on-surface">Data Sync Delay</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Global Sync Cluster • 12m ago</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant opacity-40">chevron_right</span>
+</div>
+</div>
+</section>
+<!-- Revenue Stats (Bento Grid Style) -->
+<section class="space-y-stack-sm">
+<h2 class="font-headline-md-mobile text-headline-md-mobile text-on-background">Financial Performance</h2>
+<div class="grid grid-cols-6 gap-stack-sm h-64">
+<div class="col-span-4 bg-primary-container text-on-primary-fixed rounded-xl p-stack-md flex flex-col justify-between overflow-hidden relative">
+
+<div class="z-10">
+<p class="font-label-md text-label-md opacity-70 uppercase">Daily Gross Revenue</p>
+<p class="font-headline-lg-mobile text-headline-lg-mobile font-bold">$1,420,950</p>
+</div>
+<div class="flex items-center gap-1 z-10">
+<span class="material-symbols-outlined text-on-tertiary-fixed text-sm">trending_up</span>
+<span class="font-label-md text-label-md text-on-tertiary-fixed">+14.2% vs prev. day</span>
+</div>
+</div>
+<div class="col-span-2 bg-secondary-container rounded-xl p-stack-md flex flex-col items-center justify-center text-center">
+<p class="font-label-md text-label-md text-on-secondary-container uppercase mb-2">Avg. Ticket</p>
+<p class="font-headline-md-mobile text-headline-md-mobile text-on-secondary-fixed font-bold">$42.8</p>
+</div>
+<div class="col-span-3 bg-surface-container-highest rounded-xl p-stack-md flex flex-col justify-between border border-outline-variant">
+<p class="font-label-md text-label-md text-on-surface-variant uppercase">Refunds</p>
+<p class="font-body-lg text-body-lg font-bold text-error">0.08%</p>
+</div>
+<div class="col-span-3 bg-surface-container-highest rounded-xl p-stack-md flex flex-col justify-between border border-outline-variant">
+<p class="font-label-md text-label-md text-on-surface-variant uppercase">Active Users</p>
+<p class="font-body-lg text-body-lg font-bold text-on-surface">24,812</p>
+</div>
+</div>
+</section>
+<!-- Global Traffic Map Placeholder -->
+<section class="space-y-stack-sm pb-8">
+<h2 class="font-headline-md-mobile text-headline-md-mobile text-on-background">Global Node Distribution</h2>
+<div class="w-full h-48 rounded-xl border border-outline-variant overflow-hidden relative">
+<div class="absolute inset-0 bg-surface-container-low" data-alt="A high-tech digital map of the world shown on a dark interface. The map features glowing cyan and navy data points and interconnected lines representing a global logistics network. The style is minimalist and professional, with a focus on data visualization and institutional reliability. High-contrast outlines and tonal layers are used to define regions and node density." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDB8AJ0JBYMYWHP07Wn2yOq3OKp4G0PFG4IZbfymCk5JENbGDhbJVIVSqRrLir5MiZVWaogQDOkrHW_waQgRyWAkza7bGcuU1NJz_hT4UZRXEuBmnhYMmS3NamR6YPQowwZu61NZJpvLWOSiKQfA3nN7AvV1kxP8v-WmL_0ZKqy3rZTp-dxtzZNYE_oOrdHsy46zJd82wdQJe5v-C5BZt_2TFlKySQ_X_MEaBxoTJh0l7a-1YGoAjhMBroramfz49sJAYTTU-HXSV6H')"></div>
+<div class="absolute bottom-2 left-2 flex gap-1">
+<span class="px-2 py-1 bg-surface-container/90 backdrop-blur-sm rounded font-label-md text-label-md text-on-surface border border-outline-variant/30">Berlin Center</span>
+<span class="px-2 py-1 bg-surface-container/90 backdrop-blur-sm rounded font-label-md text-label-md text-on-surface border border-outline-variant/30">Singapore Hub</span>
+</div>
+<!-- Interactive Radar Effect Overlay -->
+<div class="absolute top-4 right-4 w-12 h-12">
+<div class="w-full h-full bg-primary/10 rounded-full border border-primary/30 flex items-center justify-center">
+<div class="w-2 h-2 bg-primary rounded-full relative">
+<div class="absolute inset-0 bg-primary rounded-full status-pulse"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full h-touch-target-min flex justify-around items-center px-gutter-mobile pb-safe bg-surface border-t border-outline-variant z-50">
+<button class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-secondary-container opacity-70 hover:bg-surface-variant active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined">directions_car</span>
+<span class="font-label-md text-label-md">Catalogue</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-secondary-container opacity-70 hover:bg-surface-variant active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-label-md text-label-md">Stock</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-secondary-container opacity-70 hover:bg-surface-variant active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined">event_available</span>
+<span class="font-label-md text-label-md">Reservations</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-secondary-container opacity-70 hover:bg-surface-variant active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</button>
+</nav>
+<!-- Floating Action Button: Contextual for Supervision (Scan or Report) -->
+<button class="fixed bottom-20 right-margin-mobile w-14 h-14 bg-primary text-on-primary rounded-full flex items-center justify-center shadow-xl z-40 active:scale-90 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">qr_code_scanner</span>
+</button>
+<script>
+        // Micro-interaction for alerts: vibration/flash effect on tap
+        document.querySelectorAll('.bg-error-container').forEach(alert => {
+            alert.addEventListener('click', () => {
+                alert.classList.add('translate-x-1');
+                setTimeout(() => alert.classList.remove('translate-x-1'), 50);
+                setTimeout(() => alert.classList.add('-translate-x-1'), 100);
+                setTimeout(() => alert.classList.remove('-translate-x-1'), 150);
+            });
+        });
+
+        // Dynamic date injection for dashboard
+        const now = new Date();
+        const options = { weekday: 'short', month: 'short', day: 'numeric' };
+        console.log(`Supervisor Dashboard initialized for ${now.toLocaleDateString(undefined, options)}`);
+    </script>
+</body></html>

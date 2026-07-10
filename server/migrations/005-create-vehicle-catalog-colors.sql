@@ -1,0 +1,11 @@
+CREATE TABLE vehicle_catalog_colors (
+  id INT NOT NULL AUTO_INCREMENT,
+  catalog_id INT NOT NULL,
+  color_name VARCHAR(100) NOT NULL,
+  quantity INT NOT NULL DEFAULT 0,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY UQ_catalog_id_color_name (catalog_id, color_name),
+  CONSTRAINT FK_vcc_catalog FOREIGN KEY (catalog_id) REFERENCES vehicle_catalog(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
