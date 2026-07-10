@@ -93,9 +93,9 @@ export class DashboardService {
 
     const searchesByDay = await this.searchHistoryRepo
       .createQueryBuilder('s')
-      .select("s.searched_at::date as date, COUNT(*) as count")
+      .select("DATE(s.searched_at) as date, COUNT(*) as count")
       .where('s.searched_at >= :date', { date: sevenDaysAgo })
-      .groupBy('s.searched_at::date')
+      .groupBy('DATE(s.searched_at)')
       .orderBy('date', 'ASC')
       .getRawMany();
 

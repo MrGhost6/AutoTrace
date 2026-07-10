@@ -1,4 +1,4 @@
-import { Pool } from 'pg';
+import mysql from 'mysql2/promise';
 import { readdirSync, existsSync, mkdirSync, readFileSync } from 'fs';
 import { extname, join } from 'path';
 import { Storage } from 'megajs';
@@ -42,18 +42,18 @@ async function main() {
     mkdirSync(UPLOAD_DIR, { recursive: true });
   }
 
-  const pool = new Pool({
+  const conn = await mysql.createConnection({
     host: process.env.DB_HOST || 'localhost',
-    port: parseInt(process.env.DB_PORT || '5432', 10),
-    user: process.env.DB_USERNAME || 'postgres',
+    port: parseInt(process.env.DB_PORT || '3306', 10),
+    user: process.env.DB_USERNAME || 'root',
     password: process.env.DB_PASSWORD || '',
-    database: process.env.DB_DATABASE || 'postgres',
+    database: process.env.DB_DATABASE || 'autotrace',
   });
 
   // Ensure mega_node_hash column exists
   try {
-    await pool.query(
-      `ALTER TABLE catalog_images ADD COLUMN IF NOT EXISTS mega_node_hash VARCHAR(255) DEFAULT NULL`,
+    await conn.execute(
+      `ALTER TABLE catalog_images ADD COLUMN mega_node_hash VARCHAR(255) DEFAULT NULL AFTER image_path`,
     );
     console.log('Added mega_node_hash column');
   } catch {
@@ -77,11 +77,12 @@ async function main() {
     const model = file.slice(0, -extname(file).length);
     const ext = extname(file);
 
-    const result = await pool.query(
-      'SELECT DISTINCT brand FROM vehicle_catalog WHERE model = $1',
+    const [rows] = await conn.execute(
+      'SELECT DISTINCT brand FROM vehicle_catalog WHERE model = ?',
       [model],
-    );
-    const brands = result.rows.map((r: any) => r.brand);
+    ) as [any[], any];
+
+    const brands = rows.map((r: any) => r.brand);
 
     if (brands.length === 0) {
       console.warn(`  SKIP: no catalog entry for model "${model}"`);
@@ -90,11 +91,12 @@ async function main() {
     }
 
     for (const brand of brands) {
-      const existing = await pool.query(
-        'SELECT id FROM catalog_images WHERE brand = $1 AND model = $2 AND version IS NULL',
+      const [existing] = await conn.execute(
+        'SELECT id FROM catalog_images WHERE brand = ? AND model = ? AND version IS NULL',
         [brand, model],
-      );
+      ) as [any[], any];
 
+      // Upload to Mega
       let megaHash: string | null = null;
       if (megaFolder) {
         try {
@@ -107,19 +109,19 @@ async function main() {
         }
       }
 
-      if (existing.rows.length > 0) {
+      if (existing.length > 0) {
         if (megaHash) {
-          await pool.query(
-            'UPDATE catalog_images SET mega_node_hash = $1 WHERE id = $2',
-            [megaHash, existing.rows[0].id],
+          await conn.execute(
+            'UPDATE catalog_images SET mega_node_hash = ? WHERE id = ?',
+            [megaHash, existing[0].id],
           );
           console.log(`  UPDATE hash: ${brand} / ${model}`);
         } else {
           console.log(`  SKIP (already exists): ${brand} / ${model}`);
         }
       } else {
-        await pool.query(
-          'INSERT INTO catalog_images (brand, model, version, image_path, mega_node_hash) VALUES ($1, $2, NULL, $3, $4)',
+        await conn.execute(
+          'INSERT INTO catalog_images (brand, model, version, image_path, mega_node_hash) VALUES (?, ?, NULL, ?, ?)',
           [brand, model, file, megaHash],
         );
         console.log(`  INSERT: ${brand} / ${model} -> ${file}${megaHash ? ' + Mega' : ''}`);
@@ -129,7 +131,7 @@ async function main() {
   }
 
   console.log(`\nDone: ${imported} imported, ${skipped} skipped`);
-  await pool.end();
+  await conn.end();
   process.exit(0);
 }
 

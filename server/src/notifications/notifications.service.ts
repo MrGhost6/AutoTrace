@@ -139,7 +139,7 @@ export class NotificationsService {
     const byCategory = await this.repo
       .createQueryBuilder('n')
       .select('n.category, COUNT(*) as count')
-      .where('n.employee_id = :employeeId AND n.is_read = false', { employeeId })
+      .where('n.employee_id = :employeeId AND n.is_read = 0', { employeeId })
       .groupBy('n.category')
       .getRawMany();
     return { total, byCategory: byCategory.reduce((acc, r) => ({ ...acc, [r.category]: Number(r.count) }), {}) };

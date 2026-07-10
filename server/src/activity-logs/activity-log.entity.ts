@@ -19,7 +19,7 @@ export class ActivityLog {
   @Column({ type: 'varchar', length: 50 })
   action: string;
 
-  @Column({ type: 'jsonb', nullable: true })
+  @Column({ type: 'json', nullable: true })
   details: Record<string, unknown> | null;
 
   @Column({ type: 'varchar', length: 45, nullable: true })

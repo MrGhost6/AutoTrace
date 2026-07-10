@@ -20,7 +20,7 @@ export class Employee {
   @Column({ type: 'varchar', length: 255 })
   full_name: string;
 
-  @Column({ type: 'boolean', default: true })
+  @Column({ type: 'tinyint', default: 1 })
   is_active: boolean;
 
   @CreateDateColumn()

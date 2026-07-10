@@ -44,7 +44,7 @@ export class Reservation {
   @Column({ type: 'text' })
   motif: string;
 
-  @Column({ type: 'timestamp', nullable: true })
+  @Column({ type: 'datetime', nullable: true })
   desired_delivery_date: Date | null;
 
   @CreateDateColumn()
@@ -53,10 +53,10 @@ export class Reservation {
   @UpdateDateColumn()
   updated_at: Date;
 
-  @Column({ type: 'timestamp', nullable: true })
+  @Column({ type: 'datetime', nullable: true })
   expires_at: Date | null;
 
-  @Column({ type: 'timestamp', nullable: true })
+  @Column({ type: 'datetime', nullable: true })
   approved_at: Date | null;
 
   @Column({ type: 'varchar', length: 255, nullable: true })
@@ -65,7 +65,7 @@ export class Reservation {
   @Column({ type: 'varchar', length: 500, nullable: true })
   pdf_storage_path: string | null;
 
-  @Column({ type: 'timestamp', nullable: true })
+  @Column({ type: 'datetime', nullable: true })
   pdf_uploaded_at: Date | null;
 
   @Column({ type: 'int', nullable: true })
@@ -74,7 +74,7 @@ export class Reservation {
   @Column({ type: 'enum', enum: PdfValidationStatus, default: PdfValidationStatus.NONE })
   pdf_validation_status: PdfValidationStatus;
 
-  @Column({ type: 'timestamp', nullable: true })
+  @Column({ type: 'datetime', nullable: true })
   pdf_validated_at: Date | null;
 
   @Column({ type: 'int', nullable: true })
@@ -83,7 +83,7 @@ export class Reservation {
   @Column({ type: 'text', nullable: true })
   pdf_rejection_reason: string | null;
 
-  @Column({ type: 'timestamp', nullable: true })
+  @Column({ type: 'datetime', nullable: true })
   expired_at: Date | null;
 
   @ManyToOne(() => Vehicle)
