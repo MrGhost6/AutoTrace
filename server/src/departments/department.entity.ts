@@ -30,7 +30,7 @@ export class Department {
   @Column({ type: 'enum', enum: Role })
   role: Role;
 
-  @Column({ type: 'tinyint', default: 1 })
+  @Column({ type: 'boolean', default: true })
   is_active: boolean;
 
   @CreateDateColumn()

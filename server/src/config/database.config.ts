@@ -16,12 +16,12 @@ import { CatalogColor } from '../catalog/entities/catalog-color.entity';
 import { CatalogImage } from '../catalog-images/entities/catalog-image.entity';
 
 export const databaseConfig = (): TypeOrmModuleOptions => ({
-  type: 'mysql',
+  type: 'postgres',
   host: process.env.DB_HOST || 'localhost',
-  port: parseInt(process.env.DB_PORT || '3306', 10),
-  username: process.env.DB_USERNAME || 'root',
+  port: parseInt(process.env.DB_PORT || '5432', 10),
+  username: process.env.DB_USERNAME || 'postgres',
   password: process.env.DB_PASSWORD || '',
-  database: process.env.DB_DATABASE || 'autotrace',
+  database: process.env.DB_DATABASE || 'postgres',
   entities: [
     Vehicle,
     VehicleMovement,

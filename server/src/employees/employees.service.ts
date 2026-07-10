@@ -183,7 +183,7 @@ export class EmployeesService {
   async getLastLogin(employeeId: number): Promise<Date | null> {
     const result = await this.repo.manager.query(
       `SELECT logged_in_at FROM login_sessions
-       WHERE employee_id = ?
+       WHERE employee_id = $1
        ORDER BY logged_in_at DESC LIMIT 1`,
       [employeeId],
     );
@@ -198,8 +198,8 @@ export class EmployeesService {
 
     const result = await this.repo.manager.query(
       `SELECT code FROM employees
-       WHERE department_id = ?
-       ORDER BY CAST(SUBSTRING(code, ?) AS UNSIGNED) DESC
+       WHERE department_id = $1
+       ORDER BY CAST(SUBSTRING(code, $2) AS INTEGER) DESC
        LIMIT 1`,
       [departmentId, prefix.length + 1],
     );

@@ -28,10 +28,10 @@ export class LoginSession {
   @CreateDateColumn()
   logged_in_at: Date;
 
-  @Column({ type: 'datetime', nullable: true })
+  @Column({ type: 'timestamp', nullable: true })
   logged_out_at: Date | null;
 
-  @Column({ type: 'tinyint', default: 1 })
+  @Column({ type: 'boolean', default: true })
   is_active: boolean;
 
   @ManyToOne(() => Employee, (e) => e.loginSessions)

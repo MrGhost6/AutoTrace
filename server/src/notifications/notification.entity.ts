@@ -32,16 +32,16 @@ export class Notification {
   @Column({ type: 'text' })
   message: string;
 
-  @Column({ type: 'json', nullable: true })
+  @Column({ type: 'jsonb', nullable: true })
   sender: Record<string, any> | null;
 
-  @Column({ type: 'json', nullable: true })
+  @Column({ type: 'jsonb', nullable: true })
   receiver: Record<string, any> | null;
 
-  @Column({ type: 'tinyint', default: 0 })
+  @Column({ type: 'boolean', default: false })
   is_read: boolean;
 
-  @Column({ type: 'datetime', nullable: true })
+  @Column({ type: 'timestamp', nullable: true })
   read_at: Date | null;
 
   @Column({ type: 'varchar', length: 500, nullable: true })
